@@ -4,7 +4,7 @@ license = "GPL-2.0-only"
 
 [[mods]]
 modId = "createcafe_matcha"
-version = "0.1.0"
+version = "0.2.0"
 displayName = "Create Cafe: Matcha"
 displayURL = "https://github.com/KyolossalStorm/createcafe-matcha"
 authors = "I_AM_THE_STORM"
