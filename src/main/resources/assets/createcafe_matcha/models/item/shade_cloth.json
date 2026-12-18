@@ -1,3 +1,6 @@
 {
-  "parent": "createcafe_matcha:block/shade_cloth_bottom"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "createcafe_matcha:block/shade_cloth"
+  }
 }
