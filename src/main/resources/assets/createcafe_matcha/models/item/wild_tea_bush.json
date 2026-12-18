@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "createcafe_matcha:item/wild_tea_bush"
-  }
+  "parent": "createcafe_matcha:block/wild_tea_bush"
 }
