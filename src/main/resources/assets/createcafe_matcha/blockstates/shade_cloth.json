@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "createcafe_matcha:block/shade_cloth"
+    "half=bottom": {
+      "model": "createcafe_matcha:block/shade_cloth_bottom"
+    },
+    "half=top": {
+      "model": "createcafe_matcha:block/shade_cloth_top"
     }
   }
 }

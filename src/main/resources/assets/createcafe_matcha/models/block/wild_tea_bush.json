@@ -1,6 +1,7 @@
 {
   "textures": {
     "leaf": "createcafe_matcha:block/wild_tea_bush_leaves",
+    "core": "createcafe_matcha:block/wild_tea_bush_core",
     "twig": "createcafe_matcha:block/tea_bush_twig",
     "particle": "#leaf"
   },
@@ -76,6 +77,74 @@
     },
     {
       "from": [
+        3.0,
+        5.0,
+        3.0
+      ],
+      "to": [
+        13.0,
+        8.0,
+        13.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.0,
+            8.0,
+            13.0,
+            11.0
+          ],
+          "texture": "#core"
+        },
+        "south": {
+          "uv": [
+            3.0,
+            8.0,
+            13.0,
+            11.0
+          ],
+          "texture": "#core"
+        },
+        "east": {
+          "uv": [
+            3.0,
+            8.0,
+            13.0,
+            11.0
+          ],
+          "texture": "#core"
+        },
+        "west": {
+          "uv": [
+            3.0,
+            8.0,
+            13.0,
+            11.0
+          ],
+          "texture": "#core"
+        },
+        "up": {
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ],
+          "texture": "#core"
+        },
+        "down": {
+          "uv": [
+            3.0,
+            3.0,
+            13.0,
+            13.0
+          ],
+          "texture": "#core"
+        }
+      }
+    },
+    {
+      "from": [
         1,
         3,
         1
@@ -139,6 +208,74 @@
             15
           ],
           "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        11.5,
+        4.5
+      ],
+      "to": [
+        10.5,
+        13.5,
+        9.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            2.5,
+            10.5,
+            4.5
+          ],
+          "texture": "#core"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            2.5,
+            10.5,
+            4.5
+          ],
+          "texture": "#core"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            2.5,
+            9.5,
+            4.5
+          ],
+          "texture": "#core"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            2.5,
+            9.5,
+            4.5
+          ],
+          "texture": "#core"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            10.5,
+            9.5
+          ],
+          "texture": "#core"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4.5,
+            10.5,
+            9.5
+          ],
+          "texture": "#core"
         }
       }
     },

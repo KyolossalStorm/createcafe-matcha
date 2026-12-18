@@ -67,7 +67,7 @@ public class MatchaRegistry {
 
     // ---------------------------------------------------------------- blocks
     public static final DeferredBlock<ShadeClothBlock> SHADE_CLOTH = BLOCKS.register("shade_cloth",
-            () -> new ShadeClothBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_CARPET).noOcclusion()));
+            () -> new ShadeClothBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_WOOL).strength(0.4f).noOcclusion()));
 
     public static final DeferredBlock<WildTeaBushBlock> WILD_TEA_BUSH = BLOCKS.register("wild_tea_bush",
             () -> new WildTeaBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
