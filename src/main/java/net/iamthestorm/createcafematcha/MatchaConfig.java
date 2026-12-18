@@ -23,7 +23,7 @@ public class MatchaConfig {
                 .defineInRange("growthOneInN", 5, 1, 100);
         b.pop();
 
-        b.comment("Shading (turns a fully grown bush into a shaded one that yields Tencha leaf)").push("shade");
+        b.comment("Shading (turns a fully grown bush into a shaded one that yields Tencha Leaf)").push("shade");
         SHADE_REACH = b.comment("How many blocks above the bush a Shade Cloth (or other shade provider) can be.")
                 .defineInRange("reach", 2, 1, 4);
         SHADE_DELAY_TICKS = b.comment("Ticks a mature bush must stay covered before it becomes shaded (20 ticks = 1 second).")
