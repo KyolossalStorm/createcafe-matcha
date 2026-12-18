@@ -37,7 +37,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Cultivated tea bush. Grows through ages 0-3 in light. Once fully grown, a shade provider above it
- * (see config: reach / delay) turns it "shaded". Harvest gives Tencha Leaves if shaded, Tea Leaves otherwise.
+ * (see config: reach / delay) turns it "shaded". Harvest gives Tencha Leaf if shaded, Tea Leaf otherwise.
  * Bone meal and Farmer's Delight Rich Soil also push a covered mature bush to shaded.
  * Shading a young bush stalls its growth (it needs light), so shade AFTER it matures.
  */
@@ -163,10 +163,10 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
         if (state.getValue(AGE) != MAX_AGE) return InteractionResult.PASS;
         if (!level.isClientSide) {
             boolean shaded = state.getValue(SHADED);
-            int min = MatchaConfig.LEAVES_MIN.get();
-            int max = Math.max(min, MatchaConfig.LEAVES_MAX.get());
+            int min = MatchaConfig.LEAF_MIN.get();
+            int max = Math.max(min, MatchaConfig.LEAF_MAX.get());
             ItemStack drop = new ItemStack(
-                    shaded ? MatchaRegistry.TENCHA_LEAVES.get() : MatchaRegistry.TEA_LEAVES.get(),
+                    shaded ? MatchaRegistry.TENCHA_LEAF.get() : MatchaRegistry.TEA_LEAF.get(),
                     min + level.random.nextInt(max - min + 1));
             Block.popResource(level, pos, drop);
             level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS,
