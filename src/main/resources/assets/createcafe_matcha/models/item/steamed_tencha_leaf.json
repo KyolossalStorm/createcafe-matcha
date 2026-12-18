@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "createcafe_matcha:item/tea_stems"
+    "layer0": "createcafe_matcha:item/steamed_tencha_leaf"
   }
 }
