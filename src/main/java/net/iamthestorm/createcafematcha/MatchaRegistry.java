@@ -84,10 +84,10 @@ public class MatchaRegistry {
     public static final DeferredItem<BlockItem> SHADE_CLOTH_ITEM =
             ITEMS.registerSimpleBlockItem("shade_cloth", SHADE_CLOTH);
 
-    public static final DeferredItem<Item> TEA_LEAVES = ITEMS.registerSimpleItem("tea_leaves");
-    public static final DeferredItem<Item> TENCHA_LEAVES = ITEMS.registerSimpleItem("tencha_leaves");
-    public static final DeferredItem<Item> STEAMED_TENCHA_LEAVES = ITEMS.registerSimpleItem("steamed_tencha_leaves");
-    public static final DeferredItem<Item> DRIED_TENCHA_LEAVES = ITEMS.registerSimpleItem("dried_tencha_leaves");
+    public static final DeferredItem<Item> TEA_LEAF = ITEMS.registerSimpleItem("tea_leaf");
+    public static final DeferredItem<Item> TENCHA_LEAF = ITEMS.registerSimpleItem("tencha_leaf");
+    public static final DeferredItem<Item> STEAMED_TENCHA_LEAF = ITEMS.registerSimpleItem("steamed_tencha_leaf");
+    public static final DeferredItem<Item> DRIED_TENCHA_LEAF = ITEMS.registerSimpleItem("dried_tencha_leaf");
     public static final DeferredItem<Item> TENCHA = ITEMS.registerSimpleItem("tencha");
     public static final DeferredItem<Item> TEA_STEM = ITEMS.registerSimpleItem("tea_stem");
     public static final DeferredItem<Item> MATCHA_POWDER = ITEMS.registerSimpleItem("matcha_powder");
@@ -113,12 +113,12 @@ public class MatchaRegistry {
                         out.accept(TEA_SEEDS.get());
                         out.accept(WILD_TEA_BUSH_ITEM.get());
                         out.accept(SHADE_CLOTH_ITEM.get());
-                        out.accept(TEA_LEAVES.get());
-                        out.accept(TENCHA_LEAVES.get());
-                        out.accept(STEAMED_TENCHA_LEAVES.get());
-                        out.accept(DRIED_TENCHA_LEAVES.get());
+                        out.accept(TEA_LEAF.get());
+                        out.accept(TENCHA_LEAF.get());
+                        out.accept(STEAMED_TENCHA_LEAF.get());
+                        out.accept(DRIED_TENCHA_LEAF.get());
                         out.accept(TENCHA.get());
-                        out.accept(TEA_STEMS.get());
+                        out.accept(TEA_STEM.get());
                         out.accept(MATCHA_POWDER.get());
                         out.accept(MATCHA_MILK_TEA.get());
                         out.accept(KUKICHA_MILK_TEA.get());
