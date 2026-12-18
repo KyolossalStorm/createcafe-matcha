@@ -1,41 +1,42 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
-license = "${mod_license}"
+license = "GPL-2.0-only"
 
 [[mods]]
-modId = "${mod_id}"
-version = "${mod_version}"
-displayName = "${mod_name}"
-authors = "${mod_authors}"
+modId = "createcafe_matcha"
+version = "0.1.0"
+displayName = "Create Cafe: Matcha"
+displayURL = "https://github.com/KyolossalStorm/createcafe-matcha"
+authors = "I_AM_THE_STORM"
 description = '''Adds a Matcha Milk Tea variant to Create Cafe.
 Grow, shade, steam, dry, sort and mill your own tencha into matcha (needs Farmer's Delight).
 Other mods' matcha works through the createcafe_matcha:matcha tag. Also adds kukicha milk tea.
 
 Create Cafe is by Myst (1mphuls3), GPL-2.0. Matcha textures are recolors of Create Cafe's Lavender textures.'''
 
-[[dependencies."${mod_id}"]]
+[[dependencies."createcafe_matcha"]]
 modId = "neoforge"
 type = "required"
-versionRange = "[${neo_version},)"
+versionRange = "[21.1.214,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies."${mod_id}"]]
+[[dependencies."createcafe_matcha"]]
 modId = "minecraft"
 type = "required"
-versionRange = "[${minecraft_version}]"
+versionRange = "[1.21.1]"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies."${mod_id}"]]
+[[dependencies."createcafe_matcha"]]
 modId = "createcafe"
 type = "required"
-versionRange = "[${createcafe_min_version},)"
+versionRange = "[1.4.3,)"
 ordering = "AFTER"
 side = "BOTH"
 
 
-[[dependencies."${mod_id}"]]
+[[dependencies."createcafe_matcha"]]
 modId = "farmersdelight"
 type = "required"
 versionRange = "[1.3.4,)"
