@@ -11,8 +11,8 @@ public class MatchaConfig {
     public static final ModConfigSpec.IntValue SHADE_DELAY_TICKS;
     public static final ModConfigSpec.IntValue SHADE_RANDOM_ONE_IN;
     public static final ModConfigSpec.BooleanValue BONE_MEAL_SHADES;
-    public static final ModConfigSpec.IntValue LEAVES_MIN;
-    public static final ModConfigSpec.IntValue LEAVES_MAX;
+    public static final ModConfigSpec.IntValue LEAF_MIN;
+    public static final ModConfigSpec.IntValue LEAF_MAX;
     public static final ModConfigSpec.IntValue REGROW_AGE;
 
     static {
@@ -23,7 +23,7 @@ public class MatchaConfig {
                 .defineInRange("growthOneInN", 5, 1, 100);
         b.pop();
 
-        b.comment("Shading (turns a fully grown bush into a shaded one that yields Tencha Leaves)").push("shade");
+        b.comment("Shading (turns a fully grown bush into a shaded one that yields Tencha leaf)").push("shade");
         SHADE_REACH = b.comment("How many blocks above the bush a Shade Cloth (or other shade provider) can be.")
                 .defineInRange("reach", 2, 1, 4);
         SHADE_DELAY_TICKS = b.comment("Ticks a mature bush must stay covered before it becomes shaded (20 ticks = 1 second).")
@@ -35,8 +35,8 @@ public class MatchaConfig {
         b.pop();
 
         b.comment("Harvesting").push("harvest");
-        LEAVES_MIN = b.comment("Minimum leaves per harvest").defineInRange("leavesMin", 1, 1, 16);
-        LEAVES_MAX = b.comment("Maximum leaves per harvest").defineInRange("leavesMax", 2, 1, 16);
+        LEAF_MIN = b.comment("Minimum LEAF per harvest").defineInRange("LEAFMin", 1, 1, 16);
+        LEAF_MAX = b.comment("Maximum LEAF per harvest").defineInRange("LEAFMax", 2, 1, 16);
         REGROW_AGE = b.comment("Growth stage (0-2) a bush drops back to after harvesting.")
                 .defineInRange("regrowAge", 1, 0, 2);
         b.pop();
