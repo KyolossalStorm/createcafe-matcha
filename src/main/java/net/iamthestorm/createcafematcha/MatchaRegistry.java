@@ -89,7 +89,7 @@ public class MatchaRegistry {
     public static final DeferredItem<Item> STEAMED_TENCHA_LEAVES = ITEMS.registerSimpleItem("steamed_tencha_leaves");
     public static final DeferredItem<Item> DRIED_TENCHA_LEAVES = ITEMS.registerSimpleItem("dried_tencha_leaves");
     public static final DeferredItem<Item> TENCHA = ITEMS.registerSimpleItem("tencha");
-    public static final DeferredItem<Item> TEA_STEMS = ITEMS.registerSimpleItem("tea_stems");
+    public static final DeferredItem<Item> TEA_STEM = ITEMS.registerSimpleItem("tea_stem");
     public static final DeferredItem<Item> MATCHA_POWDER = ITEMS.registerSimpleItem("matcha_powder");
 
     // ---------------------------------------------------------------- drinks (mirror Create Cafe's milk teas)
