@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "misc",
+  "cookingtime": 600,
+  "experience": 0.0,
+  "ingredient": {
+    "item": "createcafe_matcha:steamed_tencha_leaves"
+  },
+  "result": {
+    "id": "createcafe_matcha:dried_tencha_leaves"
+  }
+}

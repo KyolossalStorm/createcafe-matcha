@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "createcafe_matcha:matcha_powder",
+    {
+      "id": "#c:foods/matcha",
+      "required": false
+    },
+    {
+      "id": "#c:matcha",
+      "required": false
+    },
+    {
+      "id": "#c:matcha_powder",
+      "required": false
+    }
+  ]
+}

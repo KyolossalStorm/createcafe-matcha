@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#createcafe_matcha:tea_biomes",
+  "features": "createcafe_matcha:wild_tea_bush",
+  "step": "vegetal_decoration"
+}

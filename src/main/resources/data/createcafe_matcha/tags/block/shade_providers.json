@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "createcafe_matcha:shade_cloth",
+    {
+      "id": "farmersdelight:straw_bale",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "createcafe_matcha:dried_tencha_leaves"
+    }
+  ],
+  "result": [
+    {
+      "item": {
+        "count": 1,
+        "id": "createcafe_matcha:tencha"
+      }
+    },
+    {
+      "chance": 0.5,
+      "item": {
+        "count": 1,
+        "id": "createcafe_matcha:tea_stems"
+      }
+    }
+  ],
+  "tool": [
+    {
+      "type": "farmersdelight:item_ability",
+      "action": "knife_dig"
+    },
+    {
+      "tag": "c:tools/knife"
+    }
+  ]
+}

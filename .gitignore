@@ -1,0 +1,19 @@
+# Gradle / build
+.gradle/
+build/
+out/
+run/
+runs/
+*.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# Don't commit other mods' jars (put your own Create Cafe jar here locally)
+libs/*.jar

@@ -1,0 +1,14 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "createcafe_matcha:tencha"
+    }
+  ],
+  "processing_time": 700,
+  "results": [
+    {
+      "id": "createcafe_matcha:matcha_powder"
+    }
+  ]
+}

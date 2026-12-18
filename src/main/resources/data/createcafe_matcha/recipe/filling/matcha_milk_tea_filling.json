@@ -1,0 +1,10 @@
+{
+  "type": "create:filling",
+  "ingredients": [
+    { "item": "createcafe:boba_cup" },
+    { "type": "neoforge:single", "fluid": "createcafe_matcha:matcha_tea", "amount": 250 }
+  ],
+  "results": [
+    { "id": "createcafe_matcha:matcha_milk_tea" }
+  ]
+}

@@ -1,0 +1,35 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = mod_version
+group = 'net.iamthestorm.createcafematcha'
+base { archivesName = "createcafe-matcha-${minecraft_version}" }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+    runs {
+        client { client(); systemProperty 'neoforge.enabledGameTestNamespaces', mod_id }
+        server { server(); programArguments.add('--nogui') }
+    }
+    mods { "${mod_id}" { sourceSet sourceSets.main } }
+}
+
+dependencies {
+    // Put your Create Cafe jar in ./libs (e.g. libs/createcafe-1_4_3.jar). We reuse its
+    // CafeDrink and ModFoods so the drinks behave exactly like its own milk teas.
+    compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+}
+// To test in the dev client, drop Create, Create Cafe and Farmer's Delight jars into ./run/mods.
+
+processResources {
+    var props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version,
+                 mod_authors: mod_authors, mod_license: mod_license,
+                 minecraft_version: minecraft_version, neo_version: neo_version,
+                 createcafe_min_version: createcafe_min_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
