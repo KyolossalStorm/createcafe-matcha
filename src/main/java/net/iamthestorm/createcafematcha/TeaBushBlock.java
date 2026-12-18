@@ -36,11 +36,9 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Tea bush. Grows through ages 0-3 in light. When fully grown, a shade provider
- * directly above (or two blocks above) slowly turns it "shaded". Harvesting
- * yields Tencha Leaves if shaded, plain Tea Leaves otherwise, and the bush
- * regrows from age 1 (it is a perennial, like the real thing).
- *
+ * Cultivated tea bush. Grows through ages 0-3 in light. Once fully grown, a shade provider above it
+ * (see config: reach / delay) turns it "shaded". Harvest gives Tencha Leaves if shaded, Tea Leaves otherwise.
+ * Bone meal and Farmer's Delight Rich Soil also push a covered mature bush to shaded.
  * Shading a young bush stalls its growth (it needs light), so shade AFTER it matures.
  */
 public class TeaBushBlock extends BushBlock implements BonemealableBlock {
@@ -53,10 +51,10 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
             ResourceLocation.fromNamespaceAndPath(CreateCafeMatcha.MODID, "shade_providers"));
 
     private static final VoxelShape[] SHAPES = {
-            Block.box(3, 0, 3, 13, 6, 13),
-            Block.box(2, 0, 2, 14, 9, 14),
-            Block.box(1, 0, 1, 15, 12, 15),
-            Block.box(1, 0, 1, 15, 15, 15)
+            Block.box(4, 0, 4, 12, 5, 12),
+            Block.box(3, 0, 3, 13, 8, 13),
+            Block.box(2, 0, 2, 14, 11, 14),
+            Block.box(1, 0, 1, 15, 14, 15)
     };
 
     public TeaBushBlock(Properties properties) {
@@ -79,12 +77,16 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
         return SHAPES[state.getValue(AGE)];
     }
 
-    @Override
-    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+    /** Dirt-like blocks, farmland, and Farmer's Delight rich soil (matched by id, no compile dependency). */
+    public static boolean canSitOn(BlockState state) {
         if (state.is(BlockTags.DIRT) || state.is(Blocks.FARMLAND)) return true;
-        // Farmer's Delight rich soil / rich soil farmland, matched by id (no compile dependency)
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
         return id.getNamespace().equals("farmersdelight") && id.getPath().startsWith("rich_soil");
+    }
+
+    @Override
+    protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
+        return canSitOn(state);
     }
 
     @Override
@@ -97,27 +99,59 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
         return true;
     }
 
-    private static boolean isShadedFromAbove(LevelReader level, BlockPos pos) {
-        return level.getBlockState(pos.above()).is(SHADE_PROVIDERS)
-                || level.getBlockState(pos.above(2)).is(SHADE_PROVIDERS);
+    // ------------------------------------------------------------------ shading
+    private static boolean isCovered(LevelReader level, BlockPos pos) {
+        int reach = MatchaConfig.SHADE_REACH.get();
+        for (int i = 1; i <= reach; i++) {
+            if (level.getBlockState(pos.above(i)).is(SHADE_PROVIDERS)) return true;
+        }
+        return false;
+    }
+
+    private static boolean needsShading(BlockState state, LevelReader level, BlockPos pos) {
+        return state.getValue(AGE) == MAX_AGE && !state.getValue(SHADED) && isCovered(level, pos);
+    }
+
+    private void startShadeTimer(ServerLevel level, BlockPos pos) {
+        if (!level.getBlockTicks().hasScheduledTick(pos, this)) {
+            level.scheduleTick(pos, this, Math.max(1, MatchaConfig.SHADE_DELAY_TICKS.get()));
+        }
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock,
+                                   BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
+        if (level instanceof ServerLevel server && needsShading(state, server, pos)) {
+            startShadeTimer(server, pos);
+        }
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (needsShading(state, level, pos)) {
+            level.setBlock(pos, state.setValue(SHADED, true), Block.UPDATE_CLIENTS);
+        }
     }
 
     @Override
     public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int age = state.getValue(AGE);
         if (age < MAX_AGE) {
-            if (level.getRawBrightness(pos.above(), 0) >= 9 && random.nextInt(5) == 0) {
+            if (level.getRawBrightness(pos.above(), 0) >= 9 && random.nextInt(MatchaConfig.GROWTH_ONE_IN.get()) == 0) {
                 level.setBlock(pos, state.setValue(AGE, age + 1), Block.UPDATE_CLIENTS);
             }
-        } else if (!state.getValue(SHADED) && isShadedFromAbove(level, pos) && random.nextInt(3) == 0) {
-            level.setBlock(pos, state.setValue(SHADED, true), Block.UPDATE_CLIENTS);
+        } else if (needsShading(state, level, pos) && random.nextInt(MatchaConfig.SHADE_RANDOM_ONE_IN.get()) == 0) {
+            startShadeTimer(level, pos);
         }
     }
 
+    // ------------------------------------------------------------------ harvesting
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
-        if (state.getValue(AGE) != MAX_AGE && stack.is(Items.BONE_MEAL)) {
+        // let bone meal act instead of harvesting whenever it would do something
+        if (stack.is(Items.BONE_MEAL) && isValidBonemealTarget(level, pos, state)) {
             return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hit);
@@ -129,23 +163,26 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
         if (state.getValue(AGE) != MAX_AGE) return InteractionResult.PASS;
         if (!level.isClientSide) {
             boolean shaded = state.getValue(SHADED);
+            int min = MatchaConfig.LEAVES_MIN.get();
+            int max = Math.max(min, MatchaConfig.LEAVES_MAX.get());
             ItemStack drop = new ItemStack(
                     shaded ? MatchaRegistry.TENCHA_LEAVES.get() : MatchaRegistry.TEA_LEAVES.get(),
-                    1 + level.random.nextInt(2));
+                    min + level.random.nextInt(max - min + 1));
             Block.popResource(level, pos, drop);
             level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS,
                     1.0f, 0.8f + level.random.nextFloat() * 0.4f);
-            BlockState regrown = state.setValue(AGE, 1).setValue(SHADED, false);
+            BlockState regrown = state.setValue(AGE, MatchaConfig.REGROW_AGE.get()).setValue(SHADED, false);
             level.setBlock(pos, regrown, Block.UPDATE_CLIENTS);
             level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, regrown));
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    // --- bone meal ---
+    // ------------------------------------------------------------------ bone meal / rich soil
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return state.getValue(AGE) < MAX_AGE;
+        if (state.getValue(AGE) < MAX_AGE) return true;
+        return MatchaConfig.BONE_MEAL_SHADES.get() && needsShading(state, level, pos);
     }
 
     @Override
@@ -155,6 +192,11 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
 
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
-        level.setBlock(pos, state.setValue(AGE, Math.min(MAX_AGE, state.getValue(AGE) + 1)), Block.UPDATE_CLIENTS);
+        int age = state.getValue(AGE);
+        if (age < MAX_AGE) {
+            level.setBlock(pos, state.setValue(AGE, age + 1), Block.UPDATE_CLIENTS);
+        } else if (needsShading(state, level, pos)) {
+            level.setBlock(pos, state.setValue(SHADED, true), Block.UPDATE_CLIENTS);
+        }
     }
 }

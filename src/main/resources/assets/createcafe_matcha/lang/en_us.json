@@ -17,5 +17,11 @@
   "item.createcafe_matcha.kukicha_milk_tea": "Kukicha Milk Tea",
   "item.createcafe_matcha.kukicha_tea_bucket": "Kukicha Tea Bucket",
   "block.createcafe_matcha.kukicha_tea": "Kukicha Tea",
-  "fluid.createcafe_matcha.kukicha_tea": "Kukicha Milk Tea"
+  "fluid.createcafe_matcha.kukicha_tea": "Kukicha Milk Tea",
+  "item.createcafe_matcha.wild_tea_bush": "Wild Tea Bush",
+  "block.createcafe_matcha.wild_tea_bush": "Wild Tea Bush",
+  "item.createcafe_matcha.matcha_iced_coffee": "Matcha Iced Coffee",
+  "item.createcafe_matcha.matcha_syrup_bucket": "Matcha Syrup Bucket",
+  "block.createcafe_matcha.matcha_syrup": "Matcha Syrup",
+  "fluid.createcafe_matcha.matcha_syrup": "Matcha Syrup"
 }

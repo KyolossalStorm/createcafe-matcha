@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "createcafe_matcha:block/wild_tea_bush",
+        "y": 0
+      },
+      {
+        "model": "createcafe_matcha:block/wild_tea_bush",
+        "y": 90
+      },
+      {
+        "model": "createcafe_matcha:block/wild_tea_bush",
+        "y": 180
+      },
+      {
+        "model": "createcafe_matcha:block/wild_tea_bush",
+        "y": 270
+      }
+    ]
+  }
+}

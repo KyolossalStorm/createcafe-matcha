@@ -1,10 +1,12 @@
 package net.iamthestorm.createcafematcha;
 
 import com.Imphuls3.createcafe.common.item.foods.CafeDrink;
+import com.Imphuls3.createcafe.common.item.foods.IcedCoffeeDrinkFlavor;
 import com.Imphuls3.createcafe.common.item.foods.ModFoods;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -60,10 +62,15 @@ public class MatchaRegistry {
 
     public static final TeaFluid MATCHA_TEA = new TeaFluid("matcha_tea", 0xFFA3C46A);
     public static final TeaFluid KUKICHA_TEA = new TeaFluid("kukicha_tea", 0xFFC9B866);
+    /** Syrup variant, like Create Cafe's vanilla/mint/etc syrups: used to flavor Iced Coffee. */
+    public static final TeaFluid MATCHA_SYRUP = new TeaFluid("matcha_syrup", 0xFF86A94A);
 
     // ---------------------------------------------------------------- blocks
-    public static final DeferredBlock<Block> SHADE_CLOTH = BLOCKS.registerSimpleBlock("shade_cloth",
-            BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_WOOL));
+    public static final DeferredBlock<ShadeClothBlock> SHADE_CLOTH = BLOCKS.register("shade_cloth",
+            () -> new ShadeClothBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BLACK_CARPET).noOcclusion()));
+
+    public static final DeferredBlock<WildTeaBushBlock> WILD_TEA_BUSH = BLOCKS.register("wild_tea_bush",
+            () -> new WildTeaBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
 
     public static final DeferredBlock<TeaBushBlock> TEA_BUSH = BLOCKS.register("tea_bush",
             () -> new TeaBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
@@ -71,6 +78,9 @@ public class MatchaRegistry {
     // ---------------------------------------------------------------- items: the tencha chain
     public static final DeferredItem<ItemNameBlockItem> TEA_SEEDS = ITEMS.register("tea_seeds",
             () -> new ItemNameBlockItem(TEA_BUSH.get(), new Item.Properties()));
+    /** Places a wild (non-growing) bush, like Farmer's Delight's wild crop items. */
+    public static final DeferredItem<BlockItem> WILD_TEA_BUSH_ITEM =
+            ITEMS.registerSimpleBlockItem("wild_tea_bush", WILD_TEA_BUSH);
     public static final DeferredItem<BlockItem> SHADE_CLOTH_ITEM =
             ITEMS.registerSimpleBlockItem("shade_cloth", SHADE_CLOTH);
 
@@ -90,12 +100,18 @@ public class MatchaRegistry {
     public static final DeferredHolder<Item, CafeDrink> KUKICHA_MILK_TEA = ITEMS.register("kukicha_milk_tea",
             () -> new CafeDrink(new Item.Properties().stacksTo(16).food(ModFoods.REGEN_DRINK), "regen"));
 
+    // Iced coffee flavored with matcha syrup, built the same way as Create Cafe's flavored iced coffees.
+    public static final DeferredHolder<Item, IcedCoffeeDrinkFlavor> MATCHA_ICED_COFFEE =
+            ITEMS.register("matcha_iced_coffee", () -> new IcedCoffeeDrinkFlavor(new Item.Properties().stacksTo(16)
+                    .food(ModFoods.ICED_COFFEE_DRINK_FLAVOR.apply(MobEffects.MOVEMENT_SPEED)), "speed"));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB =
             TABS.register("matcha", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + ID))
                     .icon(() -> MATCHA_MILK_TEA.get().getDefaultInstance())
                     .displayItems((params, out) -> {
                         out.accept(TEA_SEEDS.get());
+                        out.accept(WILD_TEA_BUSH_ITEM.get());
                         out.accept(SHADE_CLOTH_ITEM.get());
                         out.accept(TEA_LEAVES.get());
                         out.accept(TENCHA_LEAVES.get());
@@ -106,8 +122,10 @@ public class MatchaRegistry {
                         out.accept(MATCHA_POWDER.get());
                         out.accept(MATCHA_MILK_TEA.get());
                         out.accept(KUKICHA_MILK_TEA.get());
+                        out.accept(MATCHA_ICED_COFFEE.get());
                         out.accept(MATCHA_TEA.bucket.get());
                         out.accept(KUKICHA_TEA.bucket.get());
+                        out.accept(MATCHA_SYRUP.bucket.get());
                     }).build());
 
     public static void register(IEventBus bus) {

@@ -1,7 +1,342 @@
 {
-  "parent": "minecraft:block/cross",
-  "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "createcafe_matcha:block/tea_bush_stage2"
-  }
+    "leaf": "createcafe_matcha:block/tea_bush_leaves",
+    "tip": "createcafe_matcha:block/tea_bush_tips",
+    "twig": "createcafe_matcha:block/tea_bush_twig",
+    "particle": "#leaf"
+  },
+  "render_type": "minecraft:cutout",
+  "elements": [
+    {
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ],
+          "texture": "#twig"
+        },
+        "south": {
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ],
+          "texture": "#twig"
+        },
+        "east": {
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ],
+          "texture": "#twig"
+        },
+        "west": {
+          "uv": [
+            7,
+            13,
+            9,
+            16
+          ],
+          "texture": "#twig"
+        },
+        "up": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#twig"
+        },
+        "down": {
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ],
+          "texture": "#twig"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        9,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            7,
+            14,
+            14
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            2,
+            7,
+            14,
+            14
+          ],
+          "texture": "#leaf"
+        },
+        "east": {
+          "uv": [
+            2,
+            7,
+            14,
+            14
+          ],
+          "texture": "#leaf"
+        },
+        "west": {
+          "uv": [
+            2,
+            7,
+            14,
+            14
+          ],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        9,
+        3
+      ],
+      "to": [
+        13,
+        10.5,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#tip"
+        },
+        "north": {
+          "uv": [
+            3,
+            5.5,
+            13,
+            7
+          ],
+          "texture": "#tip"
+        },
+        "south": {
+          "uv": [
+            3,
+            5.5,
+            13,
+            7
+          ],
+          "texture": "#tip"
+        },
+        "east": {
+          "uv": [
+            3,
+            5.5,
+            13,
+            7
+          ],
+          "texture": "#tip"
+        },
+        "west": {
+          "uv": [
+            3,
+            5.5,
+            13,
+            7
+          ],
+          "texture": "#tip"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        3,
+        5
+      ],
+      "to": [
+        3,
+        7,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.5,
+            9,
+            3,
+            13
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            0.5,
+            9,
+            3,
+            13
+          ],
+          "texture": "#leaf"
+        },
+        "east": {
+          "uv": [
+            5,
+            9,
+            10,
+            13
+          ],
+          "texture": "#leaf"
+        },
+        "west": {
+          "uv": [
+            5,
+            9,
+            10,
+            13
+          ],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [
+            0.5,
+            5,
+            3,
+            10
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            0.5,
+            5,
+            3,
+            10
+          ],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        3,
+        6
+      ],
+      "to": [
+        15.5,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            8,
+            15.5,
+            13
+          ],
+          "texture": "#leaf"
+        },
+        "south": {
+          "uv": [
+            13,
+            8,
+            15.5,
+            13
+          ],
+          "texture": "#leaf"
+        },
+        "east": {
+          "uv": [
+            6,
+            8,
+            11,
+            13
+          ],
+          "texture": "#leaf"
+        },
+        "west": {
+          "uv": [
+            6,
+            8,
+            11,
+            13
+          ],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [
+            13,
+            6,
+            15.5,
+            11
+          ],
+          "texture": "#leaf"
+        },
+        "down": {
+          "uv": [
+            13,
+            6,
+            15.5,
+            11
+          ],
+          "texture": "#leaf"
+        }
+      }
+    }
+  ]
 }

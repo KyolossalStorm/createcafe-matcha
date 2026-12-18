@@ -1,0 +1,18 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "createcafe_matcha:tencha"
+    }
+  ],
+  "processing_time": 250,
+  "results": [
+    {
+      "id": "createcafe_matcha:matcha_powder"
+    },
+    {
+      "id": "createcafe_matcha:matcha_powder",
+      "chance": 0.1
+    }
+  ]
+}

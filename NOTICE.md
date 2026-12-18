@@ -18,3 +18,5 @@ This addon is released under GPL-2.0-only (see LICENSE).
 - `kukicha_milk_tea.png` / `kukicha_tea_bucket.png` are recolors of Create Cafe's lavender textures.
 - Worldgen JSON follows the structure of Fruits Delight's bush features (written fresh, no files copied).
 - Build links against Create Cafe (GPL-2.0) for `CafeDrink` / `ModFoods`.
+- `matcha_iced_coffee.png` / `matcha_syrup_bucket.png` are recolors of Create Cafe's mint iced coffee / mint syrup bucket textures.
+- Bush, wild bush and shade cloth textures are generated placeholders.
