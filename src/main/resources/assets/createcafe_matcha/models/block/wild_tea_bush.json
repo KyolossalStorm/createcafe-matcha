@@ -2,76 +2,94 @@
   "textures": {
     "leaf": "createcafe_matcha:block/wild_tea_bush_leaves",
     "core": "createcafe_matcha:block/wild_tea_bush_core",
-    "twig": "createcafe_matcha:block/tea_bush_twig",
+    "stem": "createcafe_matcha:block/wild_tea_bush_stem",
     "particle": "#leaf"
   },
   "render_type": "minecraft:cutout",
   "elements": [
     {
       "from": [
-        6,
+        3,
         0,
-        6
+        8
       ],
       "to": [
-        10,
-        4,
-        10
+        13,
+        12,
+        8
       ],
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "shade": false,
       "faces": {
         "north": {
           "uv": [
-            6,
-            12,
-            10,
+            3,
+            4,
+            13,
             16
           ],
-          "texture": "#twig"
+          "texture": "#stem"
         },
         "south": {
           "uv": [
-            6,
-            12,
-            10,
+            3,
+            4,
+            13,
             16
           ],
-          "texture": "#twig"
-        },
-        "east": {
+          "texture": "#stem"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        0,
+        8
+      ],
+      "to": [
+        13,
+        12,
+        8
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": true
+      },
+      "shade": false,
+      "faces": {
+        "north": {
           "uv": [
-            6,
-            12,
-            10,
+            3,
+            4,
+            13,
             16
           ],
-          "texture": "#twig"
+          "texture": "#stem"
         },
-        "west": {
+        "south": {
           "uv": [
-            6,
-            12,
-            10,
+            3,
+            4,
+            13,
             16
           ],
-          "texture": "#twig"
-        },
-        "up": {
-          "uv": [
-            6,
-            6,
-            10,
-            10
-          ],
-          "texture": "#twig"
-        },
-        "down": {
-          "uv": [
-            6,
-            6,
-            10,
-            10
-          ],
-          "texture": "#twig"
+          "texture": "#stem"
         }
       }
     },
