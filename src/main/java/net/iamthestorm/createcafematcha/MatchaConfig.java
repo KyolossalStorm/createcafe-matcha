@@ -35,8 +35,8 @@ public class MatchaConfig {
         b.pop();
 
         b.comment("Harvesting").push("harvest");
-        LEAF_MIN = b.comment("Minimum LEAF per harvest").defineInRange("LEAFMin", 1, 1, 16);
-        LEAF_MAX = b.comment("Maximum LEAF per harvest").defineInRange("LEAFMax", 2, 1, 16);
+        LEAF_MIN = b.comment("Minimum leaf per harvest").defineInRange("leafMin", 1, 1, 16);
+        LEAF_MAX = b.comment("Maximum leaf per harvest").defineInRange("leafMax", 2, 1, 16);
         REGROW_AGE = b.comment("Growth stage (0-2) a bush drops back to after harvesting.")
                 .defineInRange("regrowAge", 1, 0, 2);
         b.pop();
