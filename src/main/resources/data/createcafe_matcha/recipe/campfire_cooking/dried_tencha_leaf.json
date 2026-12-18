@@ -4,9 +4,9 @@
   "cookingtime": 600,
   "experience": 0.0,
   "ingredient": {
-    "item": "createcafe_matcha:steamed_tencha_leaves"
+    "item": "createcafe_matcha:steamed_tencha_leaf"
   },
   "result": {
-    "id": "createcafe_matcha:dried_tencha_leaves"
+    "id": "createcafe_matcha:dried_tencha_leaf"
   }
 }

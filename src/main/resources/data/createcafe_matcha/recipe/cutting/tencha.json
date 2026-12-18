@@ -2,7 +2,7 @@
   "type": "farmersdelight:cutting",
   "ingredients": [
     {
-      "item": "createcafe_matcha:dried_tencha_leaves"
+      "item": "createcafe_matcha:dried_tencha_leaf"
     }
   ],
   "result": [
