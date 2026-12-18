@@ -25,9 +25,9 @@ public class MatchaConfig {
 
         b.comment("Shading (turns a fully grown bush into a shaded one that yields Tencha Leaf)").push("shade");
         SHADE_REACH = b.comment("How many blocks above the bush a Shade Cloth (or other shade provider) can be.")
-                .defineInRange("reach", 2, 1, 4);
+                .defineInRange("reach", 3, 1, 5);
         SHADE_DELAY_TICKS = b.comment("Ticks a mature bush must stay covered before it becomes shaded (20 ticks = 1 second).")
-                .defineInRange("delayTicks", 400, 0, 24000);
+                .defineInRange("delayTicks", 600, 0, 24000);
         SHADE_RANDOM_ONE_IN = b.comment("Fallback: a covered mature bush also starts its shading timer on 1 in N random ticks.")
                 .defineInRange("randomTickOneInN", 3, 1, 100);
         BONE_MEAL_SHADES = b.comment("Bone meal (and Farmer's Delight Rich Soil) instantly shades a covered, fully grown bush.")
