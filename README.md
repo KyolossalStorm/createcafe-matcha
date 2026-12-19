@@ -2,7 +2,7 @@
 
 An addon for [Create Cafe](https://www.curseforge.com/minecraft/mc-mods/create-cafe) that introduces matcha and kukicha milk teas, alongside a complete tea cultivation and processing chain built around Farmer's Delight and Create.
 
-Grow tea, shade your crops, process tencha, mill matcha powder, and prepare new drinks for your cafe.
+Grow tea, shade your crops, process tea into Tencha Flakes, mill matcha powder, and prepare new drinks for your cafe.
 
 **License:** GPL-2.0-only (see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md)).
 
@@ -55,8 +55,8 @@ Process Tencha Leaves into Matcha Powder:
 
 1. Cooking Pot: Steam 4 leaves.
 2. Campfire or Stove: Dry the steamed leaves.
-3. Cutting Board: Use a knife on Tencha to obtain Tencha Leaves and a 50% chance of Tea Stems.
-4. Millstone or Crushing Wheels: Mill Tencha into Matcha Powder.
+3. Cutting Board: Cut Dried Tencha Leaves into Tencha Flakes, with a 50% chance of Tea Stems.
+4. Millstone or Crushing Wheels: Mill Tencha Flakes into Matcha Powder.
 
 Crushing Wheels additionally have a 10% chance of producing bonus powder.
 
@@ -119,4 +119,4 @@ For the development client, place the Create, Create Cafe, and Farmer's Delight 
 
 ## Project Status
 
-**Early release — in-game testing and feedback welcome
+**Early release — in-game testing and feedback welcome**

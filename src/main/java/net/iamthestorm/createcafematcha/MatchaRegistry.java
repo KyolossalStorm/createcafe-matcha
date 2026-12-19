@@ -88,7 +88,7 @@ public class MatchaRegistry {
     public static final DeferredItem<Item> TENCHA_LEAF = ITEMS.registerSimpleItem("tencha_leaf");
     public static final DeferredItem<Item> STEAMED_TENCHA_LEAF = ITEMS.registerSimpleItem("steamed_tencha_leaf");
     public static final DeferredItem<Item> DRIED_TENCHA_LEAF = ITEMS.registerSimpleItem("dried_tencha_leaf");
-    public static final DeferredItem<Item> TENCHA = ITEMS.registerSimpleItem("tencha");
+    public static final DeferredItem<Item> TENCHA_FLAKES = ITEMS.registerSimpleItem("tencha_flakes");
     public static final DeferredItem<Item> TEA_STEM = ITEMS.registerSimpleItem("tea_stem");
     public static final DeferredItem<Item> MATCHA_POWDER = ITEMS.registerSimpleItem("matcha_powder");
 
@@ -117,7 +117,7 @@ public class MatchaRegistry {
                         out.accept(TENCHA_LEAF.get());
                         out.accept(STEAMED_TENCHA_LEAF.get());
                         out.accept(DRIED_TENCHA_LEAF.get());
-                        out.accept(TENCHA.get());
+                        out.accept(TENCHA_FLAKES.get());
                         out.accept(TEA_STEM.get());
                         out.accept(MATCHA_POWDER.get());
                         out.accept(MATCHA_MILK_TEA.get());

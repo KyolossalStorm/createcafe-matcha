@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "createcafe_matcha:item/tencha"
+    "layer0": "createcafe_matcha:item/tencha_flakes"
   }
 }

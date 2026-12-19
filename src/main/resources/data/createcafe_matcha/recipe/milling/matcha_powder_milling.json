@@ -2,7 +2,7 @@
   "type": "create:milling",
   "ingredients": [
     {
-      "item": "createcafe_matcha:tencha"
+      "item": "createcafe_matcha:tencha_flakes"
     }
   ],
   "processing_time": 700,

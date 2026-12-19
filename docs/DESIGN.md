@@ -18,7 +18,7 @@ tencha process into a gameplay chain using Farmer's Delight and Create mechanics
 | Pick young leaves | Hand harvest; shaded -> Tencha Leaves, unshaded -> Tea Leaves; bush regrows |
 | Steam to stop oxidation | Farmer's Delight cooking pot |
 | Air-dry | Campfire / Farmer's Delight stove |
-| Remove stems and veins | Knife on cutting board -> Tencha (+50% Tea Stems) |
+| Remove stems and veins | Knife on cutting board -> Tencha Flakes (+50% Tea Stems) |
 | Slow stone grind | Create millstone (crushing wheels add a 10% bonus powder) |
 | Whisk | Create mixing |
 

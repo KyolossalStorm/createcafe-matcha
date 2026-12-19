@@ -2,7 +2,78 @@
   "replace": false,
   "values": [
     "minecraft:cherry_grove",
+    "minecraft:forest",
+    "minecraft:dark_forest",
+    "minecraft:flower_forest",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
     "minecraft:bamboo_jungle",
-    "minecraft:sparse_jungle"
+
+    {
+      "id": "regions_unexplored:bamboo_forest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:rainforest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:sparse_rainforest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:deciduous_forest",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:magnolia_woodland",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:temperate_grove",
+      "required": false
+    },
+    {
+      "id": "regions_unexplored:redwoods",
+      "required": false
+    },
+
+    {
+      "id": "natures_spirit:wisteria_forest",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:sugi_forest",
+      "required": false
+    },
+    {
+      "id": "natures_spirit:blooming_sugi_forest",
+      "required": false
+    },
+
+    {
+      "id": "nomansland:autumnal_forest",
+      "required": false
+    },
+    {
+      "id": "nomansland:maple_forest",
+      "required": false
+    },
+    {
+      "id": "nomansland:old_growth_forest",
+      "required": false
+    },
+    {
+      "id": "nomansland:old_growth_forest_clearing",
+      "required": false
+    },
+    {
+      "id": "nomansland:old_growth_forest_edge",
+      "required": false
+    },
+    {
+      "id": "nomansland:lush_river",
+      "required": false
+    }
   ]
 }
