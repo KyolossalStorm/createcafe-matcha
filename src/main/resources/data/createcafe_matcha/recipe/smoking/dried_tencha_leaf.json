@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": {
+    "item": "createcafe_matcha:steamed_tencha_leaf"
+  },
+  "cookingtime": 100,
+  "result": {
+    "id": "createcafe_matcha:dried_tencha_leaf"
+  }
+}
