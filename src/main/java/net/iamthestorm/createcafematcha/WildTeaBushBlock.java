@@ -5,6 +5,8 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -15,6 +17,7 @@ import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Wild tea bush: a decorative, non-growing bush that generates in the world (like Farmer's Delight's wild crops).
@@ -27,7 +30,14 @@ public class WildTeaBushBlock extends BushBlock implements BonemealableBlock {
     public WildTeaBushBlock(Properties properties) {
         super(properties);
     }
-
+    
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (entity instanceof Player) {
+            entity.makeStuckInBlock(state, new Vec3(0.8D, 1.0D, 0.8D));
+        }
+    }
+    
     @Override
     protected MapCodec<? extends BushBlock> codec() {
         return CODEC;
