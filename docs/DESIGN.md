@@ -49,7 +49,7 @@ The multiplier changes only the rarity gate. It does not alter the configured pa
 
 - Shade providers are listed in `createcafe_matcha:shade_providers`.
 - The configured `shade.reach` determines how far above a bush a provider may be.
-- A covered mature bush is scheduled to shade after `shade.delayTicks`; random-tick fallback logic handles cases where coverage is already present as the bush matures.
+- A mature bush must remain continuously covered for `shade.delayTicks`. Shade-provider updates within the configured reach reset the timer when coverage is removed. Random-tick fallback logic detects coverage already present as the bush matures.
 - Bone Meal and Farmer's Delight Rich Soil can instantly shade a covered mature bush when `shade.boneMealShades` is enabled.
 - Young covered bushes do not grow until they receive sufficient light again.
 
@@ -68,7 +68,7 @@ Matcha Cookies are crafted shapelessly from two Wheat and one Matcha Powder, pro
 
 ## Configuration
 
-The mod uses NeoForge's native `ModConfigSpec` and writes `config/createcafe_matcha-common.toml`. Settings are grouped into `growth`, `shade`, `harvest`, and `worldgen` sections. The worldgen chance is a bounded 0.0–1.0 multiplier of the original 1-in-32 spawn frequency, not a raw probability.
+The mod uses NeoForge's native `ModConfigSpec` and writes `config/createcafe_matcha-common.toml`. Settings are grouped into `growth`, `shade`, `harvest`, and `worldgen` sections. A shade delay of `0` means almost immediate shading (within one game tick). The worldgen chance is a bounded 0.0–1.0 multiplier of the original 1-in-32 spawn frequency, not a raw probability.
 
 ## Scope decisions
 

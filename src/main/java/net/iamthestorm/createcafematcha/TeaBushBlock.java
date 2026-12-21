@@ -3,6 +3,7 @@ package net.iamthestorm.createcafematcha;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -32,10 +33,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 /**
  * Cultivated tea bush. Grows through ages 0-3 in light. Once fully grown, a shade provider above it
@@ -131,8 +134,39 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock,
                                    BlockPos neighborPos, boolean movedByPiston) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
-        if (level instanceof ServerLevel server && needsShading(state, server, pos)) {
-            startShadeTimer(server, pos);
+        if (level instanceof ServerLevel server) {
+            refreshShadeTimer(server, pos, state);
+        }
+    }
+
+    /**
+     * Handles shade-provider changes anywhere within the configured vertical reach.
+     * A block above the crop can notify its lower neighbour even when it is several blocks away.
+     */
+    public static void onNeighborNotify(BlockEvent.NeighborNotifyEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level)
+                || !event.getNotifiedSides().contains(Direction.DOWN)) {
+            return;
+        }
+
+        BlockPos changedPos = event.getPos();
+        int reach = MatchaConfig.SHADE_REACH.get();
+        for (int distance = 1; distance <= reach; distance++) {
+            BlockPos cropPos = changedPos.below(distance);
+            BlockState cropState = level.getBlockState(cropPos);
+            if (cropState.getBlock() instanceof TeaBushBlock teaBush) {
+                teaBush.refreshShadeTimer(level, cropPos, cropState);
+            }
+        }
+    }
+
+    private void refreshShadeTimer(ServerLevel level, BlockPos pos, BlockState state) {
+        if (needsShading(state, level, pos)) {
+            startShadeTimer(level, pos);
+        } else {
+            // Remove the pending shade tick if the bush is no longer covered.
+            // The crop only schedules its own block tick for this shading timer.
+            level.getBlockTicks().clearArea(new BoundingBox(pos));
         }
     }
 

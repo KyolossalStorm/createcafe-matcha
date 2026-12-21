@@ -43,6 +43,7 @@ Once a Tea Bush is fully grown, place Shade Cloth above it to produce shaded tea
 - Crafting: 2 Farmer's Delight Canvas + 1 Black Dye → 2 Shade Cloth.
 - Default shade-provider reach: up to 3 blocks above the bush.
 - Default shading delay: 600 ticks (30 seconds).
+- The bush must stay covered for the full delay; removing a shade provider within range restarts the timer.
 - Straw bales also provide shade.
 - Bone meal or Rich Soil can instantly shade a covered mature bush when enabled in the config.
 
@@ -111,7 +112,7 @@ Drink tooltips, empty-cup handling, and effect-duration configuration are provid
 The config is generated on first launch at `config/createcafe_matcha-common.toml`. It contains four sections:
 
 - **`growth`** — random-tick growth speed for planted Tea Bushes (default 1 in 5).
-- **`shade`** — shade-provider reach (3 blocks), shading delay (600 ticks / 30 seconds), fallback random-tick chance (1 in 3), and whether Bone Meal/Rich Soil instantly shades a covered mature bush.
+- **`shade`** — shade-provider reach (3 blocks), shading delay (600 ticks / 30 seconds; `0` means almost immediate), fallback random-tick chance (1 in 3), and whether Bone Meal/Rich Soil instantly shades a covered mature bush.
 - **`harvest`** — minimum and maximum leaves per harvest (1–2) and the growth stage after harvesting (stage 1).
 - **`worldgen`** — multiplier for the original 1-in-32 Wild Tea Bush generation frequency (0.0–1.0; default 1.0 preserves the original rate, 0.0 disables natural generation).
 

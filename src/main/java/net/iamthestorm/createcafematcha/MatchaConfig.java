@@ -30,8 +30,9 @@ public class MatchaConfig {
                 .push("shade");
         SHADE_REACH = b.comment("Maximum number of blocks above the bush that a Shade Cloth or other shade provider can be.")
                 .defineInRange("reach", 3, 1, 5);
-        SHADE_DELAY_TICKS = b.comment("How long a mature bush must remain covered before becoming shaded.",
-                        "20 ticks = 1 second; the default 600 ticks = 30 seconds.")
+        SHADE_DELAY_TICKS = b.comment("How long a fully grown Tea Bush must stay covered before it becomes shaded.",
+                        "20 ticks = 1 second. The default is 30 seconds.",
+                        "Set to 0 for almost immediate shading (within 1 game tick).")
                 .defineInRange("delayTicks", 600, 0, 24000);
         SHADE_RANDOM_ONE_IN = b.comment("Fallback random-tick chance for a covered mature bush to begin shading progress.",
                         "Example: 3 means a 1-in-3 chance. Lower values make the fallback more likely.")

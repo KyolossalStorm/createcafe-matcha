@@ -16,3 +16,6 @@
 - Wild Tea Bush natural generation can be configured with `worldgen.wildTeaBushChance` from `0.0` to `1.0`. The value scales the original 1-in-32 rarity gate: `0.0` disables natural generation and `1.0` (default) preserves the original frequency.
 - Tea Stem is not registered in `c:rods/wooden`; it retains its dedicated Stick recipe.
 - Documentation updated to describe the current recipes, common tags, composting, configuration, and world-generation behaviour.
+
+### Fixed
+- Shade timer now resets when a shade provider is removed within the crop's configured reach, so time spent uncovered does not count toward the shading delay.
