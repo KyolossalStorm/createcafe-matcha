@@ -1,106 +1,102 @@
 # Create Cafe: Matcha (NeoForge 1.21.1)
 
-An addon for [Create Cafe](https://www.curseforge.com/minecraft/mc-mods/create-cafe) that introduces matcha and kukicha milk teas, alongside a complete tea cultivation and processing chain built around Farmer's Delight and Create.
-
-Grow tea, shade your crops, process tea into Tencha Flakes, mill matcha powder, and prepare new drinks and snacks for your cafe.
+A gameplay expansion for [Create Cafe](https://www.curseforge.com/minecraft/mc-mods/create-cafe), adding tea cultivation, Japanese-inspired tea processing, and new cafe products. Grow tea bushes, shade mature crops to produce Tencha, process leaves into Matcha Powder, and prepare Matcha and Kukicha drinks.
 
 **License:** GPL-2.0-only (see [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md)).
 
-**Dependencies:**
+## Requirements
+
 - Minecraft 1.21.1
-- NeoForge
-- Create Cafe >= 1.4.3
-- Farmer's Delight >= 1.3.4
+- NeoForge 21.1.214 or newer in the 21.1 line
+- Create Cafe 1.4.3 or newer
+- Farmer's Delight 1.3.4 or newer
 
-Create is provided through Create Cafe's dependencies.
+Create is provided through Create Cafe's dependencies. Farmer's Delight is required for the cooking pot, cutting board, Rich Soil, canvas, and straw-bale interactions.
 
-## The Production Chain
+## Gameplay
 
-### 1. Wild Tea Bushes
+### 1. Find Wild Tea Bushes
 
-Wild Tea Bushes generate in the enabled tea biomes listed in the `createcafe_matcha:tea_biomes` biome tag, using a random-patch generation approach inspired by Fruits Delight.
+Wild Tea Bushes generate in the biomes listed in the `createcafe_matcha:tea_biomes` biome tag. The default biome list includes several vanilla forest and jungle biomes, plus optional entries for supported biome mods. Optional biome entries do not require those mods to be installed.
 
-Natural generation frequency is controlled by `worldgen.wildTeaBushChance` in `config/createcafe_matcha-common.toml`:
+Breaking a Wild Tea Bush drops 1–2 Tea Seeds. The creative tab also contains a Wild Tea Bush item that places the decorative wild variant. Bone meal can spread wild bushes nearby.
 
-- `0.0` disables natural Wild Tea Bush generation.
-- Values between `0.0` and `1.0` give each feature placement attempt that probability of passing the rarity check.
-- `1.0` (the default) allows every attempt through the rarity check. Biome, terrain, and placement conditions still apply.
+Natural generation frequency is controlled by `worldgen.wildTeaBushChance` in `config/createcafe_matcha-common.toml`. This value is a **multiplier of the original 1-in-32 rarity**, not a literal probability:
 
-Breaking a wild bush yields 1–2 Tea Seeds.
+| Value | Natural generation frequency |
+|---:|---|
+| `0.0` | Disabled |
+| `0.25` | About one quarter of the original frequency (roughly 1 in 128) |
+| `0.5` | About half the original frequency (roughly 1 in 64) |
+| `1.0` | Original frequency (1 in 32); default and maximum |
 
-The creative tab also includes a separate Wild Tea Bush item that places the wild variant. Bone meal can spread it.
+The multiplier affects the rarity check only. Biome eligibility, terrain predicates, and the configured random-patch placement still apply. It does not change the patch's 24 tries or its spread settings. The Wild Tea Bush item and bone-meal spreading remain available when natural generation is disabled.
 
-### 2. Cultivation
+### 2. Cultivate Tea
 
-Plant Tea Seeds on dirt, farmland, or Farmer's Delight Rich Soil.
+Plant Tea Seeds on dirt, farmland, or Farmer's Delight Rich Soil. Tea Bushes grow through four stages when they have sufficient light. Bone meal and Rich Soil accelerate growth.
 
-Bone meal and Rich Soil accelerate crop growth.
+### 3. Shade Mature Bushes
 
-### 3. Shading
+Once a Tea Bush is fully grown, place Shade Cloth above it to produce shaded tea.
 
-Once a tea bush is fully grown, place Shade Cloth above it to produce shaded tea.
+- Crafting: 2 Farmer's Delight Canvas + 1 Black Dye → 2 Shade Cloth.
+- Default shade-provider reach: up to 3 blocks above the bush.
+- Default shading delay: 600 ticks (30 seconds).
+- Straw bales also provide shade.
+- Bone meal or Rich Soil can instantly shade a covered mature bush when enabled in the config.
 
-- Crafting: 2 canvas + black dye → 2 Shade Cloth.
-- Shade reach: up to 3 blocks above by default.
-- Straw bales also count as shade coverage.
-- Shading occurs after a short delay (30 seconds by default).
-- Bone meal or Rich Soil can instantly shade a covered mature bush.
+Shading a young bush stalls its growth, so let it mature before covering it. Nighttime does not count as shading.
 
-Shading a young bush stalls its growth, so wait until maturity before covering it. Nighttime does not count as shading.
+### 4. Harvest and Process Tencha
 
-### 4. Harvesting
+Mature bushes can be harvested by hand and regrow afterward.
 
-Tea bushes can be harvested by hand and will regrow.
-
-- Shaded bushes yield Tencha Leaves.
-- Unshaded bushes yield Tea Leaves.
-
-### 5. Matcha Production
+- Unshaded mature bushes yield Tea Leaves.
+- Shaded mature bushes yield Tencha Leaves.
 
 Process Tencha Leaves into Matcha Powder:
 
-1. Cooking Pot: steam 4 leaves.
-2. Campfire or Stove: dry the steamed leaves. A Smoker is also supported.
-3. Cutting Board: cut Dried Tencha Leaves into Tencha Flakes, with a 50% chance of Tea Stems.
-4. Millstone or Crushing Wheels: mill Tencha Flakes into Matcha Powder.
+1. **Cooking Pot:** Steam 4 Tencha Leaves into 4 Steamed Tencha Leaves.
+2. **Campfire, Farmer's Delight Stove, or Smoker:** Dry Steamed Tencha Leaves into Dried Tencha Leaves.
+3. **Cutting Board:** Cut Dried Tencha Leaves into Tencha Flakes, with a 50% chance to obtain a Tea Stem.
+4. **Create Millstone:** Mill Tencha Flakes into Matcha Powder.
+5. **Create Crushing Wheels:** Crush Tencha Flakes into Matcha Powder, with an additional 10% chance for bonus powder.
 
-Crushing Wheels additionally have a 10% chance of producing bonus powder.
+### 5. Make Kukicha
 
-### 6. Kukicha Production
+Use Create's heated Mixing process to combine two ingredients from `createcafe_matcha:kukicha_ingredients`, 250 mB milk, and 250 mB melted sugar to produce 500 mB Kukicha Tea.
 
-Combine any two items in the `createcafe_matcha:kukicha_ingredients` item tag with milk and melted sugar using Create's heated Mixing process.
+The ingredient tag accepts Tea Stems and the common `c:tea_leaves` tag. This mod adds its Tea Leaf and Tencha Leaf to `c:tea_leaves`, so tea items from other mods can also be used when those mods add them to the same common tag.
 
-The tag accepts Tea Stems and the common `c:tea_leaves` tag. This mod adds its Tea Leaf and Tencha Leaf to that common tag, so tea leaves from other mods can also work when those mods use the same common tag.
+Two Tea Stems arranged vertically can also be crafted into one vanilla Stick. Tea Stems are **not** added to `c:rods/wooden`.
 
-Two Tea Stems arranged vertically can be crafted into one vanilla Stick.
+### 6. Make Matcha Tea and Matcha Syrup
 
-### 7. Matcha Tea
+Use Create's heated Mixing process:
 
-Combine Matcha Powder (including compatible items in the `createcafe_matcha:matcha` item tag), 250 mB milk, and 250 mB melted sugar using heated mixing.
+- **Matcha Tea:** a matcha ingredient, 250 mB milk, and 250 mB melted sugar → 500 mB Matcha Tea.
+- **Matcha Syrup:** a matcha ingredient, 250 mB water, and 750 mB melted sugar → 1,000 mB Matcha Syrup.
 
-### 8. Matcha Syrup
+Matcha ingredients are supplied by the `createcafe_matcha:matcha` item tag. Datapacks can add other mods' matcha items to that tag.
 
-Combine Matcha Powder, 250 mB water, and 750 mB melted sugar to produce 1000 mB of Matcha Syrup.
+### 7. Prepare Cafe Drinks
 
-### 9. Drink Preparation
-
-Use a Spout to fill Boba Cups:
+Use a Create Spout to fill Boba Cups:
 
 - Matcha Tea → Matcha Milk Tea.
 - Kukicha Tea → Kukicha Milk Tea.
 - Create Cafe Iced Coffee + 250 mB Matcha Syrup → Matcha Iced Coffee.
 
-## Matcha Cookies
+### 8. Matcha Cookies and Composting
 
-Craft 8 Matcha Cookies shapelessly from 2 Wheat and 1 Matcha Powder. They behave like ordinary cookies (2 hunger points and 0.1 saturation) and currently have no status effect.
+Craft 8 Matcha Cookies shapelessly from 2 Wheat and 1 Matcha Powder. They use ordinary cookie food values (2 hunger points and 0.1 saturation) and have no custom status effect.
 
-## Composting
-
-Tea Seeds, Wild Tea Bushes, tea leaves, Tencha processing ingredients, Tea Stems, Matcha Powder, and Matcha Cookies can be composted. The success chances are defined by NeoForge's built-in `neoforge:compostables` data map.
+Tea Seeds, the Wild Tea Bush item, tea leaves and Tencha processing ingredients, Tea Stems, Matcha Powder, and Matcha Cookies can be composted. Composting success chances are defined through NeoForge's `neoforge:compostables` data map.
 
 ## Drinks and Effects
 
-The addon reuses Create Cafe's existing drink classes and systems.
+The addon reuses Create Cafe's drink classes and food presets.
 
 | Drink | Effect |
 |---|---|
@@ -108,33 +104,25 @@ The addon reuses Create Cafe's existing drink classes and systems.
 | Kukicha Milk Tea | Regeneration |
 | Matcha Iced Coffee | Speed |
 
-All drinks use Create Cafe's `effectDuration` configuration, tooltips, and empty-cup behavior.
-
-The drink effect presets can be changed in `MatchaRegistry`.
+Drink tooltips, empty-cup handling, and effect-duration configuration are provided by Create Cafe. The effect presets are selected in `MatchaRegistry`.
 
 ## Configuration
 
-The configuration file is generated on first launch:
+The config is generated on first launch at `config/createcafe_matcha-common.toml`. It contains four sections:
 
-`config/createcafe_matcha-common.toml`
+- **`growth`** — random-tick growth speed for planted Tea Bushes (default 1 in 5).
+- **`shade`** — shade-provider reach (3 blocks), shading delay (600 ticks / 30 seconds), fallback random-tick chance (1 in 3), and whether Bone Meal/Rich Soil instantly shades a covered mature bush.
+- **`harvest`** — minimum and maximum leaves per harvest (1–2) and the growth stage after harvesting (stage 1).
+- **`worldgen`** — multiplier for the original 1-in-32 Wild Tea Bush generation frequency (0.0–1.0; default 1.0 preserves the original rate, 0.0 disables natural generation).
 
-The TOML file is grouped into four sections:
-
-- **growth:** the chance for a planted bush to advance on a random tick (default 1 in 5).
-- **shade:** shade-provider reach (3 blocks), shading delay (600 ticks / 30 seconds), fallback random-tick chance (1 in 3), and whether Bone Meal/Rich Soil instantly shades a covered mature bush.
-- **harvest:** minimum and maximum leaves per harvest (1–2) and the growth stage the bush returns to (stage 1).
-- **worldgen:** natural Wild Tea Bush placement chance from `0.0` to `1.0` (default `1.0`; `0.0` disables natural generation).
-
-Values are bounded and each setting has an explanatory comment in the file.
+Each setting includes an explanatory comment and is range-validated by NeoForge's config system.
 
 ## Development and Building
 
-1. Place your Create Cafe JAR inside `libs/` (the addon reuses its `CafeDrink` and `ModFoods` classes).
-2. Add a Gradle wrapper from the NeoForge MDK.
-3. Run `./gradlew build`.
-
-For the development client, place the Create, Create Cafe, and Farmer's Delight JARs inside `run/mods`.
+1. Place the Create Cafe JAR in `libs/` so the project can compile against its `CafeDrink` and `ModFoods` classes.
+2. For the development client, place Create, Create Cafe, and Farmer's Delight JARs in `run/mods/`.
+3. Run `./gradlew build` (the Gradle wrapper is included in this repository).
 
 ## Project Status
 
-**Early release — in-game testing and feedback welcome**
+**Feature-complete stable release.** In-game testing across the supported mod versions and dedicated-server environments is still recommended; please report reproducible issues through the repository's issue tracker.

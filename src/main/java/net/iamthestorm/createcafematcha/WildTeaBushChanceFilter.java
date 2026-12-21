@@ -8,10 +8,12 @@ import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
 /**
- * Applies the configured 0.0-1.0 chance to each Wild Tea Bush placement attempt.
- * This is a normal Minecraft placement filter registered by the mod.
+ * Scales the original vanilla 1-in-32 Wild Tea Bush rarity gate.
+ * A configured value of 1.0 preserves the original frequency; 0.0 disables natural generation.
  */
 public final class WildTeaBushChanceFilter extends PlacementFilter {
+    private static final double BASE_CHANCE = 1.0D / 32.0D;
+
     public static final WildTeaBushChanceFilter INSTANCE = new WildTeaBushChanceFilter();
     public static final MapCodec<WildTeaBushChanceFilter> CODEC = MapCodec.unit(INSTANCE);
 
@@ -20,15 +22,8 @@ public final class WildTeaBushChanceFilter extends PlacementFilter {
 
     @Override
     protected boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos pos) {
-        double chance = MatchaConfig.WILD_TEA_BUSH_CHANCE.get();
-
-        if (chance <= 0.0D) {
-            return false;
-        }
-        if (chance >= 1.0D) {
-            return true;
-        }
-        return random.nextDouble() < chance;
+        double multiplier = MatchaConfig.WILD_TEA_BUSH_CHANCE.get();
+        return multiplier > 0.0D && random.nextDouble() < BASE_CHANCE * multiplier;
     }
 
     @Override

@@ -51,11 +51,13 @@ public class MatchaConfig {
                 .defineInRange("regrowAge", 1, 0, 2);
         b.pop();
 
-        b.comment("Wild Tea Bush world generation", "Controls how often natural Wild Tea Bush generation attempts are allowed.")
+        b.comment("Wild Tea Bush world generation",
+                        "Scales the original Wild Tea Bush spawn frequency without changing the feature's patch size.")
                 .push("worldgen");
         WILD_TEA_BUSH_CHANCE = b.comment(
-                        "Chance from 0.0 to 1.0 that a Wild Tea Bush world-generation attempt passes the rarity check.",
-                        "0.0 disables natural generation; 1.0 allows every attempt through this check.",
+                        "Multiplier for the original 1-in-32 natural generation chance.",
+                        "0.0 disables natural generation; 0.5 gives about half the original frequency (about 1 in 64).",
+                        "1.0 (default and maximum) preserves the original 1-in-32 frequency.",
                         "Biome, terrain, and feature placement conditions still apply.")
                 .defineInRange("wildTeaBushChance", 1.0, 0.0, 1.0);
         b.pop();
