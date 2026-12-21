@@ -111,7 +111,7 @@ Drink tooltips, empty-cup handling, and effect-duration configuration are provid
 
 The config is generated on first launch at `config/createcafe_matcha-common.toml`. It contains four sections:
 
-- **`growth`** — random-tick growth speed for planted Tea Bushes (default 1 in 5).
+- **`growth`** — random-tick growth speed for planted Tea Bushes (default 1 in 8).
 - **`shade`** — shade-provider reach (3 blocks), shading delay (600 ticks / 30 seconds; `0` means almost immediate), fallback random-tick chance (1 in 3), and whether Bone Meal/Rich Soil instantly shades a covered mature bush.
 - **`harvest`** — minimum and maximum leaves per harvest (1–2) and the growth stage after harvesting (stage 1).
 - **`worldgen`** — multiplier for the original 1-in-32 Wild Tea Bush generation frequency (0.0–1.0; default 1.0 preserves the original rate, 0.0 disables natural generation).
