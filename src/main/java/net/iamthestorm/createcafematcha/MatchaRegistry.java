@@ -7,6 +7,7 @@ import com.Imphuls3.createcafe.common.item.foods.ModFoods;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.CreativeModeTab;
@@ -92,6 +93,11 @@ public class MatchaRegistry {
     public static final DeferredItem<Item> TEA_STEM = ITEMS.registerSimpleItem("tea_stem");
     public static final DeferredItem<Item> MATCHA_POWDER = ITEMS.registerSimpleItem("matcha_powder");
 
+    /** A simple food item; the crafting recipe makes eight cookies. */
+    public static final DeferredItem<Item> MATCHA_COOKIE = ITEMS.register("matcha_cookie",
+            () -> new Item(new Item.Properties().food(
+                    new FoodProperties.Builder().nutrition(2).saturationModifier(0.1f).build())));
+
     // ---------------------------------------------------------------- drinks (mirror Create Cafe's milk teas)
     // CafeDrink handles the tooltip, empty cup, advancements and the effectDuration config.
     // Effect presets come from Create Cafe's ModFoods; swap them here to change the effect.
@@ -120,6 +126,7 @@ public class MatchaRegistry {
                         out.accept(TENCHA_FLAKES.get());
                         out.accept(TEA_STEM.get());
                         out.accept(MATCHA_POWDER.get());
+                        out.accept(MATCHA_COOKIE.get());
                         out.accept(MATCHA_MILK_TEA.get());
                         out.accept(KUKICHA_MILK_TEA.get());
                         out.accept(MATCHA_ICED_COFFEE.get());

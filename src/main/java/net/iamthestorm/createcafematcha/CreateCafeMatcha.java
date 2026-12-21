@@ -11,6 +11,7 @@ public class CreateCafeMatcha {
 
     public CreateCafeMatcha(IEventBus modBus, ModContainer container) {
         MatchaRegistry.register(modBus);
+        MatchaWorldgen.register(modBus);
         container.registerConfig(ModConfig.Type.COMMON, MatchaConfig.SPEC);
     }
 }

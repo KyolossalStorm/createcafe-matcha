@@ -1,8 +1,7 @@
 # Design notes: Create Cafe: Matcha
 
 ## Goal
-An addon for Create Cafe (NeoForge 1.21.1) that adds a matcha variant of its milk tea, and turns the real-life
-tencha process into a gameplay chain using Farmer's Delight and Create mechanics.
+An addon for Create Cafe (NeoForge 1.21.1) that adds matcha and kukicha drinks, plus a tea-growing and processing chain using Farmer's Delight and Create.
 
 ## Dependencies
 - Create Cafe >= 1.4.3 (GPL-2.0). Compile-time: its jar goes in `libs/` (gitignored) so we can reuse `CafeDrink`,
@@ -14,30 +13,35 @@ tencha process into a gameplay chain using Farmer's Delight and Create mechanics
 ## Real process -> game chain
 | Real life | In the mod |
 |---|---|
-| Shade-grow tea bushes ~3-4 weeks before harvest | Tea Bush + Shade Cloth above it; a mature covered bush becomes "shaded" |
+| Shade-grow tea bushes before harvest | Tea Bush + Shade Cloth above it; a mature covered bush becomes shaded |
 | Pick young leaves | Hand harvest; shaded -> Tencha Leaves, unshaded -> Tea Leaves; bush regrows |
-| Steam to stop oxidation | Farmer's Delight cooking pot |
-| Air-dry | Campfire / Farmer's Delight stove |
-| Remove stems and veins | Knife on cutting board -> Tencha Flakes (+50% Tea Stems) |
-| Slow stone grind | Create millstone (crushing wheels add a 10% bonus powder) |
-| Whisk | Create mixing |
+| Steam to stop oxidation | Farmer's Delight Cooking Pot |
+| Dry the steamed leaves | Campfire, Farmer's Delight Stove, or Smoker |
+| Separate stems and leaves | Knife on Cutting Board -> Tencha Flakes (+50% chance of Tea Stems) |
+| Grind tencha | Create Millstone (Crushing Wheels add a 10% bonus powder chance) |
+| Prepare drinks | Create heated Mixing + Spout |
+| Reuse plant material | Tea Stems craft into vanilla Sticks and can be composted |
 
-Unshaded Tea Leaves and Tea Stems make Kukicha (real kukicha is a stem tea).
+Unshaded Tea Leaves, Tencha Leaves, and compatible items in the common `c:tea_leaves` tag can be used in the Kukicha recipe alongside Tea Stems.
+
+## Gameplay additions
+- Matcha Cookies: shapeless 2 Wheat + 1 Matcha Powder -> 8 cookies. They use vanilla-cookie food values and have no custom status effect.
+- Composting: tea seeds, the wild bush item, tea leaves and tencha stages, flakes, stems, matcha powder, and Matcha Cookies use NeoForge's built-in compostable data map.
+- Cross-mod tea compatibility: this mod adds its Tea Leaf and Tencha Leaf to `c:tea_leaves`; the Kukicha ingredient tag references that common tag.
+- Tea Stem compatibility: added to `c:rods/wooden`, and two stems craft into one vanilla Stick.
 
 ## Decisions
-- Drinks reuse Create Cafe's own classes and effect presets so tooltips, empty cups, advancements and the
-  `effectDuration` config match. Matcha = Speed, Kukicha = Regeneration, Matcha Iced Coffee = flavored iced coffee (Speed).
+- Drinks reuse Create Cafe's own classes and effect presets so tooltips, empty cups, and the `effectDuration` config match. Matcha = Speed, Kukicha = Regeneration, Matcha Iced Coffee = flavored iced coffee (Speed).
   Change presets in `MatchaRegistry`.
 - Dropped "ceremonial vs culinary" grades: effects mirror Create Cafe, so grades only added complexity.
 - Wild Tea Bush is a separate block/item from the cultivated bush (like Farmer's Delight's wild crops).
-  Worldgen mirrors Fruits Delight's bush features: random_patch + simple_block, rarity filter, biome modifier
-  at vegetal_decoration.
+  Worldgen uses random_patch + simple_block, a rarity filter, and a biome modifier at vegetal_decoration.
 - Shading: a shade provider (tag `createcafe_matcha:shade_providers`) within `shade.reach` blocks above starts a timer
-  (`shade.delayTicks`). Bone meal and Farmer's Delight Rich Soil shade instantly (Rich Soil acts like bone meal on
-  any BonemealableBlock). Night does not shade. Shading a young bush stalls its growth (needs light).
-- Matcha source is tag-driven: any item in `createcafe_matcha:matcha` works in the drink and syrup recipes, so other
+  (`shade.delayTicks`). Bone meal and Farmer's Delight Rich Soil shade instantly. Night does not shade.
+  Shading a young bush stalls its growth (needs light).
+- Matcha is tag-driven: any item in `createcafe_matcha:matcha` works in the drink and syrup recipes, so other
   mods' matcha can be added by a datapack.
-- Models are box-built (bushy), not crossed planes. Textures are placeholders.
+- The TOML config keeps NeoForge's native config system and documents each growth, shading, and harvest setting.
 
 ## Known assumptions about Create Cafe (verify if something breaks)
 - `ModFoods.SPEED_DRINK`, `REGEN_DRINK` and `ICED_COFFEE_DRINK_FLAVOR` are public static.
@@ -47,8 +51,7 @@ Unshaded Tea Leaves and Tea Stems make Kukicha (real kukicha is a stem tea).
 
 ## Ideas not done
 - Tea flowers in autumn / a white tea ingredient.
-- A use for Tea Stems beyond kukicha (compost, a block).
-- Better art (bush, leaves, shade cloth, drinks).
+- Further polish to the crop and item artwork.
 - Separate effects or strengths for different drinks.
 
 ## License

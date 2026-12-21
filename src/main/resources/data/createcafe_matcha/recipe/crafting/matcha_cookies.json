@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "createcafe_matcha:matcha_powder"
+    }
+  ],
+  "result": {
+    "count": 8,
+    "id": "createcafe_matcha:matcha_cookie"
+  }
+}

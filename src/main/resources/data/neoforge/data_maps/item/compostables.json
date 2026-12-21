@@ -1,0 +1,34 @@
+{
+  "values": {
+    "createcafe_matcha:tea_seeds": {
+      "chance": 0.3
+    },
+    "createcafe_matcha:wild_tea_bush": {
+      "chance": 0.65
+    },
+    "createcafe_matcha:tea_leaf": {
+      "chance": 0.65
+    },
+    "createcafe_matcha:tencha_leaf": {
+      "chance": 0.65
+    },
+    "createcafe_matcha:steamed_tencha_leaf": {
+      "chance": 0.65
+    },
+    "createcafe_matcha:dried_tencha_leaf": {
+      "chance": 0.65
+    },
+    "createcafe_matcha:tencha_flakes": {
+      "chance": 0.5
+    },
+    "createcafe_matcha:tea_stem": {
+      "chance": 0.5
+    },
+    "createcafe_matcha:matcha_powder": {
+      "chance": 0.3
+    },
+    "createcafe_matcha:matcha_cookie": {
+      "chance": 0.85
+    }
+  }
+}
