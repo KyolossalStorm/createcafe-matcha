@@ -1,77 +1,23 @@
 {
-  "textures": {
-    "cloth": "createcafe_matcha:block/shade_cloth",
-    "particle": "#cloth"
-  },
-  "render_type": "minecraft:translucent",
-  "elements": [
-    {
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        3,
-        16
-      ],
-      "faces": {
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cloth"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#cloth"
-        },
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            3
-          ],
-          "texture": "#cloth"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            3
-          ],
-          "texture": "#cloth"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            3
-          ],
-          "texture": "#cloth"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            3
-          ],
-          "texture": "#cloth"
-        }
-      }
-    }
-  ]
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"render_type": "minecraft:translucent",
+	"textures": {
+		"particle": "createcafe_matcha:block/shade_cloth",
+		"cloth": "createcafe_matcha:block/shade_cloth"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 3, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 3], "texture": "#cloth", "cullface": "north"},
+				"east": {"uv": [0, 0, 16, 3], "texture": "#cloth", "cullface": "east"},
+				"south": {"uv": [0, 0, 16, 3], "texture": "#cloth", "cullface": "south"},
+				"west": {"uv": [0, 0, 16, 3], "texture": "#cloth", "cullface": "west"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#cloth"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#cloth"}
+			}
+		}
+	]
 }
