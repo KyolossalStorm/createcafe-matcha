@@ -20,6 +20,12 @@ Create is provided through Create Cafe's dependencies.
 
 Wild Tea Bushes generate in the enabled tea biomes listed in the `createcafe_matcha:tea_biomes` biome tag, using a random-patch generation approach inspired by Fruits Delight.
 
+Natural generation frequency is controlled by `worldgen.wildTeaBushChance` in `config/createcafe_matcha-common.toml`:
+
+- `0.0` disables natural Wild Tea Bush generation.
+- Values between `0.0` and `1.0` give each feature placement attempt that probability of passing the rarity check.
+- `1.0` (the default) allows every attempt through the rarity check. Biome, terrain, and placement conditions still apply.
+
 Breaking a wild bush yields 1–2 Tea Seeds.
 
 The creative tab also includes a separate Wild Tea Bush item that places the wild variant. Bone meal can spread it.
@@ -66,7 +72,7 @@ Combine any two items in the `createcafe_matcha:kukicha_ingredients` item tag wi
 
 The tag accepts Tea Stems and the common `c:tea_leaves` tag. This mod adds its Tea Leaf and Tencha Leaf to that common tag, so tea leaves from other mods can also work when those mods use the same common tag.
 
-Tea Stems also count as wooden rods through `c:rods/wooden`. Two Tea Stems can be crafted into one vanilla Stick.
+Two Tea Stems arranged vertically can be crafted into one vanilla Stick.
 
 ### 7. Matcha Tea
 
@@ -112,11 +118,12 @@ The configuration file is generated on first launch:
 
 `config/createcafe_matcha-common.toml`
 
-The TOML file is grouped into three sections:
+The TOML file is grouped into four sections:
 
 - **growth:** the chance for a planted bush to advance on a random tick (default 1 in 5).
 - **shade:** shade-provider reach (3 blocks), shading delay (600 ticks / 30 seconds), fallback random-tick chance (1 in 3), and whether Bone Meal/Rich Soil instantly shades a covered mature bush.
 - **harvest:** minimum and maximum leaves per harvest (1–2) and the growth stage the bush returns to (stage 1).
+- **worldgen:** natural Wild Tea Bush placement chance from `0.0` to `1.0` (default `1.0`; `0.0` disables natural generation).
 
 Values are bounded and each setting has an explanatory comment in the file.
 

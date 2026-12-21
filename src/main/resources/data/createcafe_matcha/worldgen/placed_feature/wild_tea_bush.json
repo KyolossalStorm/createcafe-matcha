@@ -2,8 +2,7 @@
   "feature": "createcafe_matcha:wild_tea_bush",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 32
+      "type": "createcafe_matcha:wild_tea_bush_chance"
     },
     {
       "type": "minecraft:in_square"

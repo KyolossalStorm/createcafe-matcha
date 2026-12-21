@@ -27,21 +27,21 @@ Unshaded Tea Leaves, Tencha Leaves, and compatible items in the common `c:tea_le
 ## Gameplay additions
 - Matcha Cookies: shapeless 2 Wheat + 1 Matcha Powder -> 8 cookies. They use vanilla-cookie food values and have no custom status effect.
 - Composting: tea seeds, the wild bush item, tea leaves and tencha stages, flakes, stems, matcha powder, and Matcha Cookies use NeoForge's built-in compostable data map.
-- Cross-mod tea compatibility: this mod adds its Tea Leaf and Tencha Leaf to `c:tea_leaves`; the Kukicha ingredient tag references that common tag.
-- Tea Stem compatibility: added to `c:rods/wooden`, and two stems craft into one vanilla Stick.
+- Cross-mod tea compatibility: the common `c:tea_leaves` tag includes this mod's `createcafe_matcha:tea_leaves` tag; the Kukicha ingredient tag references the common tag. Other mods that add their tea items to `c:tea_leaves` can therefore supply Kukicha ingredients too.
+- Tea Stem use: two vertically arranged Tea Stems craft into one vanilla Stick. Tea Stems are deliberately not added to `c:rods/wooden`.
 
 ## Decisions
 - Drinks reuse Create Cafe's own classes and effect presets so tooltips, empty cups, and the `effectDuration` config match. Matcha = Speed, Kukicha = Regeneration, Matcha Iced Coffee = flavored iced coffee (Speed).
   Change presets in `MatchaRegistry`.
 - Dropped "ceremonial vs culinary" grades: effects mirror Create Cafe, so grades only added complexity.
 - Wild Tea Bush is a separate block/item from the cultivated bush (like Farmer's Delight's wild crops).
-  Worldgen uses random_patch + simple_block, a rarity filter, and a biome modifier at vegetal_decoration.
+  Worldgen uses random_patch + simple_block, a custom probability placement filter controlled by `worldgen.wildTeaBushChance` (0.0–1.0), and a biome modifier at vegetal_decoration.
 - Shading: a shade provider (tag `createcafe_matcha:shade_providers`) within `shade.reach` blocks above starts a timer
   (`shade.delayTicks`). Bone meal and Farmer's Delight Rich Soil shade instantly. Night does not shade.
   Shading a young bush stalls its growth (needs light).
 - Matcha is tag-driven: any item in `createcafe_matcha:matcha` works in the drink and syrup recipes, so other
   mods' matcha can be added by a datapack.
-- The TOML config keeps NeoForge's native config system and documents each growth, shading, and harvest setting.
+- The TOML config keeps NeoForge's native config system and documents each growth, shading, harvest, and worldgen setting.
 
 ## Known assumptions about Create Cafe (verify if something breaks)
 - `ModFoods.SPEED_DRINK`, `REGEN_DRINK` and `ICED_COFFEE_DRINK_FLAVOR` are public static.
