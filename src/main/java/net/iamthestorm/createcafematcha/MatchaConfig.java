@@ -22,8 +22,8 @@ public class MatchaConfig {
         b.comment("Tea Bush Growth", "Controls the growth speed of planted Tea Bushes.")
                 .push("growth");
         GROWTH_ONE_IN = b.comment("Chance per random tick for a bush to advance one growth stage.",
-                        "Example: 5 means a 1-in-5 chance. Lower values make bushes grow faster.")
-                .defineInRange("growthOneInN", 5, 1, 100);
+                        "Example: 8 means a 1-in-8 chance. Lower values make bushes grow faster.")
+                .defineInRange("growthOneInN", 8, 1, 100);
         b.pop();
 
         b.comment("Shading", "Controls how mature Tea Bushes become shaded and produce Tencha Leaves.")
