@@ -76,7 +76,14 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return SHAPES[state.getValue(AGE)];
     }
-
+    
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (entity instanceof Player) {
+            entity.makeStuckInBlock(state, new Vec3(0.8D, 1.0D, 0.8D));
+        }
+    }
+    
     /** Dirt-like blocks, farmland, and Farmer's Delight rich soil (matched by id, no compile dependency). */
     public static boolean canSitOn(BlockState state) {
         if (state.is(BlockTags.DIRT) || state.is(Blocks.FARMLAND)) return true;
