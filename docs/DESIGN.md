@@ -51,7 +51,8 @@ The multiplier changes only the rarity gate. It does not alter the configured pa
 - The configured `shade.reach` determines how far above a bush a provider may be.
 - A mature bush must remain continuously covered for `shade.delayTicks`. Shade-provider updates within the configured reach reset the timer when coverage is removed. Random-tick fallback logic detects coverage already present as the bush matures.
 - Bone Meal and Farmer's Delight Rich Soil can instantly shade a covered mature bush when `shade.boneMealShades` is enabled.
-- Young covered bushes do not grow until they receive sufficient light again.
+- Covering a young Tea Bush slows its growth because it receives less light. Farmer's Delight Rich Soil helps offset the slowdown; letting it mature before covering it is still the quickest route to shaded tea.
+- Replacing a Tea Bush clears its pending shade timer, preventing a newly planted bush at the same position from inheriting an older countdown.
 
 ## Drinks and food
 

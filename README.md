@@ -47,7 +47,7 @@ Once a Tea Bush is fully grown, place Shade Cloth above it to produce shaded tea
 - Straw bales also provide shade.
 - Bone meal or Rich Soil can instantly shade a covered mature bush when enabled in the config.
 
-Shading a young bush stalls its growth, so let it mature before covering it. Nighttime does not count as shading.
+Covering a young Tea Bush slows its growth because it receives less light. Farmer's Delight Rich Soil helps offset the slowdown, but letting the bush mature before covering it is still the quickest way to produce shaded tea.
 
 ### 4. Harvest and Process Tencha
 

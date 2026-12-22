@@ -44,7 +44,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
  * Cultivated tea bush. Grows through ages 0-3 in light. Once fully grown, a shade provider above it
  * (see config: reach / delay) turns it "shaded". Harvest gives Tencha Leaf if shaded, Tea Leaf otherwise.
  * Bone meal and Farmer's Delight Rich Soil also push a covered mature bush to shaded.
- * Shading a young bush stalls its growth (it needs light), so shade AFTER it matures.
+ * Covering a young bush slows its growth because it receives less light; Rich Soil helps offset this.
  */
 public class TeaBushBlock extends BushBlock implements BonemealableBlock {
     public static final MapCodec<TeaBushBlock> CODEC = simpleCodec(TeaBushBlock::new);
@@ -81,14 +81,14 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return SHAPES[state.getValue(AGE)];
     }
-    
+
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (entity instanceof Player) {
             entity.makeStuckInBlock(state, new Vec3(0.8D, 1.0D, 0.8D));
         }
     }
-    
+
     /** Dirt-like blocks, farmland, and Farmer's Delight rich soil (matched by id, no compile dependency). */
     public static boolean canSitOn(BlockState state) {
         if (state.is(BlockTags.DIRT) || state.is(Blocks.FARMLAND)) return true;
@@ -164,10 +164,21 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
         if (needsShading(state, level, pos)) {
             startShadeTimer(level, pos);
         } else {
-            // Remove the pending shade tick if the bush is no longer covered.
+            // Remove the pending shade tick if the bush is no longer covered or mature.
             // The crop only schedules its own block tick for this shading timer.
             level.getBlockTicks().clearArea(new BoundingBox(pos));
         }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos,
+                            BlockState newState, boolean movedByPiston) {
+        // Clear a pending timer when this bush is replaced, including break-and-replant at the same position.
+        if (!state.is(newState.getBlock()) && level instanceof ServerLevel serverLevel) {
+            serverLevel.getBlockTicks().clearArea(new BoundingBox(pos));
+        }
+
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override
@@ -201,31 +212,31 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
     }
 
     @Override
-protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                           BlockHitResult hit) {
-    if (state.getValue(AGE) != MAX_AGE) return InteractionResult.PASS;
-    if (!level.isClientSide) {
-        boolean shaded = state.getValue(SHADED);
-        int min = MatchaConfig.LEAF_MIN.get();
-        int max = Math.max(min, MatchaConfig.LEAF_MAX.get());
-        ItemStack drop = new ItemStack(
-                shaded ? MatchaRegistry.TENCHA_LEAF.get() : MatchaRegistry.TEA_LEAF.get(),
-                min + level.random.nextInt(max - min + 1));
-        Block.popResource(level, pos, drop);
-        level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS,
-                1.0f, 0.8f + level.random.nextFloat() * 0.4f);
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+                                               BlockHitResult hit) {
+        if (state.getValue(AGE) != MAX_AGE) return InteractionResult.PASS;
+        if (!level.isClientSide) {
+            boolean shaded = state.getValue(SHADED);
+            int min = MatchaConfig.LEAF_MIN.get();
+            int max = Math.max(min, MatchaConfig.LEAF_MAX.get());
+            ItemStack drop = new ItemStack(
+                    shaded ? MatchaRegistry.TENCHA_LEAF.get() : MatchaRegistry.TEA_LEAF.get(),
+                    min + level.random.nextInt(max - min + 1));
+            Block.popResource(level, pos, drop);
+            level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS,
+                    1.0f, 0.8f + level.random.nextFloat() * 0.4f);
 
-        BlockState regrown = state.setValue(AGE, MatchaConfig.REGROW_AGE.get()).setValue(SHADED, false);
-        level.setBlock(pos, regrown, Block.UPDATE_CLIENTS);
+            BlockState regrown = state.setValue(AGE, MatchaConfig.REGROW_AGE.get()).setValue(SHADED, false);
+            level.setBlock(pos, regrown, Block.UPDATE_CLIENTS);
 
-        if (level instanceof ServerLevel serverLevel) {
-            refreshShadeTimer(serverLevel, pos, regrown);
+            if (level instanceof ServerLevel serverLevel) {
+                refreshShadeTimer(serverLevel, pos, regrown);
+            }
+
+            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, regrown));
         }
-
-        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, regrown));
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
-    return InteractionResult.sidedSuccess(level.isClientSide);
-}
 
     // ------------------------------------------------------------------ bone meal / rich soil
     @Override
