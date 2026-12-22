@@ -13,6 +13,10 @@ A gameplay expansion for [Create Cafe](https://www.curseforge.com/minecraft/mc-m
 
 Create is provided through Create Cafe's dependencies. Farmer's Delight is required for the cooking pot, cutting board, Rich Soil, canvas, and straw-bale interactions.
 
+### Optional client dependency
+
+- **Cloth Config API 15.0.140 or newer (NeoForge, Minecraft 1.21.1)** — enables the in-game configuration screen. The mod remains playable without Cloth Config; the normal TOML configuration remains available.
+
 ## Gameplay
 
 ### 1. Find Wild Tea Bushes
@@ -118,12 +122,21 @@ The config is generated on first launch at `config/createcafe_matcha-common.toml
 
 Each setting includes an explanatory comment and is range-validated by NeoForge's config system.
 
+### In-game configuration screen
+
+Install **Cloth Config API 15.0.140 or newer for NeoForge 1.21.1**, then open **Mods → Create Cafe: Matcha → Config**. The screen exposes all nine existing settings across Tea Bush Growth, Shading, Harvesting, and World Generation. Changes are saved to the same `createcafe_matcha-common.toml` file used by NeoForge.
+
+Cloth Config is optional. Without it, Create Cafe: Matcha continues to load and use the TOML configuration; only the in-game screen is unavailable.
+
 ## Development and Building
 
 1. Place the Create Cafe JAR in `libs/` so the project can compile against its `CafeDrink` and `ModFoods` classes.
-2. For the development client, place Create, Create Cafe, and Farmer.s Delight JARs in `run/mods/`.
-3. Run `./gradlew build` (the Gradle wrapper is included in this repository).
+2. For the development client, place Create, Create Cafe, and Farmer's Delight JARs in `run/mods/`.
+3. To test the in-game configuration screen in the development client, also place the NeoForge 1.21.1 build of Cloth Config API in `run/mods/`.
+4. Run `./gradlew build` (the Gradle wrapper is included in this repository).
+
+The Gradle build downloads Cloth Config's API artifact for compilation from the Modrinth Maven repository. It is a `compileOnly` dependency and is **not bundled** into the released mod JAR.
 
 ## Project Status
 
-**Feature-complete stable release.** In-game testing across the supported mod versions and dedicated-server environments is still recommended; please report reproducible issues through the repository's issue tracker.
+**Feature-complete stable release.** Please report reproducible gameplay or compatibility issues through the repository's issue tracker.

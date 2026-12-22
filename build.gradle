@@ -18,12 +18,31 @@ neoForge {
     mods { "${mod_id}" { sourceSet sourceSets.main } }
 }
 
+repositories {
+    // Cloth Config's NeoForge 1.21.1 artifact is published through Modrinth Maven.
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
 dependencies {
+    // Compile against Cloth Config without bundling it or making it a required runtime dependency.
+    compileOnly 'maven.modrinth:9s6osm5g:izKINKFg'
+
     // Put your Create Cafe jar in ./libs (e.g. libs/createcafe-1_4_3.jar). We reuse its
     // CafeDrink and ModFoods so the drinks behave exactly like its own milk teas.
     compileOnly fileTree(dir: 'libs', include: ['*.jar'])
 }
 // To test in the dev client, drop Create, Create Cafe and Farmer's Delight jars into ./run/mods.
+// Add Cloth Config API (NeoForge 1.21.1) to ./run/mods when testing the optional config screen.
 
 processResources {
     var props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version,
