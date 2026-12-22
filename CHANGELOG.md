@@ -1,12 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 — Hotfix
 
 ### Added
 - Optional Cloth Config in-game configuration screen for the existing nine NeoForge config settings, grouped into Growth, Shading, Harvesting, and World Generation.
 - Cloth Config API compile dependency through the Modrinth Maven repository; Cloth Config remains an optional runtime/client dependency and is not bundled into the mod.
-
-## 0.2.1 — Hotfix
 
 ### Changed
 - Mature shaded Tea Bushes no longer receive unnecessary random ticks.
