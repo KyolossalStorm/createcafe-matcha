@@ -108,7 +108,9 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
 
     @Override
     public boolean isRandomlyTicking(BlockState state) {
-        return true;
+        // Immature bushes need random ticks for growth; mature unshaded bushes still need the fallback shade check.
+        // Once a bush is mature and shaded, neither process needs random ticks anymore.
+        return state.getValue(AGE) < MAX_AGE || !state.getValue(SHADED);
     }
 
     // ------------------------------------------------------------------ shading

@@ -1,3 +1,4 @@
+
 {
   "variants": {
     "age=0,shaded=false": {
@@ -18,11 +19,51 @@
     "age=2,shaded=true": {
       "model": "createcafe_matcha:block/tea_bush_stage2"
     },
-    "age=3,shaded=false": {
-      "model": "createcafe_matcha:block/tea_bush_stage3"
-    },
-    "age=3,shaded=true": {
-      "model": "createcafe_matcha:block/tea_bush_stage3_shaded"
-    }
+
+    "age=3,shaded=false": [
+      {
+        "model": "createcafe_matcha:block/tea_bush_stage3",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "createcafe_matcha:block/tea_bush_stage3",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "createcafe_matcha:block/tea_bush_stage3",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "createcafe_matcha:block/tea_bush_stage3",
+        "y": 270,
+        "weight": 1
+      }
+    ],
+
+    "age=3,shaded=true": [
+      {
+        "model": "createcafe_matcha:block/tea_bush_stage3_shaded",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "createcafe_matcha:block/tea_bush_stage3_shaded",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "createcafe_matcha:block/tea_bush_stage3_shaded",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "createcafe_matcha:block/tea_bush_stage3_shaded",
+        "y": 270,
+        "weight": 1
+      }
+    ]
   }
 }

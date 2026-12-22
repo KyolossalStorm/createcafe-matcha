@@ -42,14 +42,39 @@ public class ShadeClothBlock extends Block {
     }
 
     @Override
+    protected boolean skipRendering(BlockState state, BlockState adjacentState, Direction direction) {
+        if (!adjacentState.is(this)) {
+            return super.skipRendering(state, adjacentState, direction);
+        }
+
+        Half currentHalf = state.getValue(HALF);
+        Half adjacentHalf = adjacentState.getValue(HALF);
+
+        // Hide internal side faces when both panels occupy the same half.
+        if (direction.getAxis().isHorizontal()) {
+            return currentHalf == adjacentHalf;
+        }
+
+        // Hide vertical faces only when the panels physically touch.
+        return direction == Direction.UP
+                ? currentHalf == Half.TOP && adjacentHalf == Half.BOTTOM
+                : currentHalf == Half.BOTTOM && adjacentHalf == Half.TOP;
+    }
+
+    @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction face = context.getClickedFace();
         Half half;
+
         if (!context.replacingClickedOnBlock() && face.getAxis().isHorizontal()) {
-            half = context.getClickLocation().y - (double) context.getClickedPos().getY() > 0.5D ? Half.TOP : Half.BOTTOM;
+            half = context.getClickLocation().y
+                    - (double) context.getClickedPos().getY() > 0.5D
+                    ? Half.TOP
+                    : Half.BOTTOM;
         } else {
             half = face == Direction.UP ? Half.BOTTOM : Half.TOP;
         }
+
         return defaultBlockState().setValue(HALF, half);
     }
 

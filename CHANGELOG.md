@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 — Hotfix
+
+### Changed
+- Mature shaded Tea Bushes no longer receive unnecessary random ticks.
+
+### Fixed
+- Pending shade timers are cleared when a shade provider is removed, a mature bush is harvested and regrows, or a Tea Bush is replaced. This prevents stale countdowns from affecting regrown or newly planted bushes.
+
 ## 0.2.0 — Stable Release
 
 ### Added

@@ -7,7 +7,7 @@ A gameplay expansion for [Create Cafe](https://www.curseforge.com/minecraft/mc-m
 ## Requirements
 
 - Minecraft 1.21.1
-- NeoForge 21.1.214 or newer in the 21.1 line
+- NeoForge 21.1.214 or newer
 - Create Cafe 1.4.3 or newer
 - Farmer's Delight 1.3.4 or newer
 
@@ -121,7 +121,7 @@ Each setting includes an explanatory comment and is range-validated by NeoForge'
 ## Development and Building
 
 1. Place the Create Cafe JAR in `libs/` so the project can compile against its `CafeDrink` and `ModFoods` classes.
-2. For the development client, place Create, Create Cafe, and Farmer's Delight JARs in `run/mods/`.
+2. For the development client, place Create, Create Cafe, and Farmer.s Delight JARs in `run/mods/`.
 3. Run `./gradlew build` (the Gradle wrapper is included in this repository).
 
 ## Project Status
