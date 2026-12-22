@@ -39,3 +39,11 @@ type = "required"
 versionRange = "[1.3.4,)"
 ordering = "AFTER"
 side = "BOTH"
+
+# Optional client-side integration. The mod remains usable without Cloth Config.
+[[dependencies."createcafe_matcha"]]
+modId = "cloth_config"
+type = "optional"
+versionRange = "[15.0.140,)"
+ordering = "AFTER"
+side = "CLIENT"
