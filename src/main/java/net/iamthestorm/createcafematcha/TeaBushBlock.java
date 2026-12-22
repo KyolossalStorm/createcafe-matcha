@@ -201,25 +201,31 @@ public class TeaBushBlock extends BushBlock implements BonemealableBlock {
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hit) {
-        if (state.getValue(AGE) != MAX_AGE) return InteractionResult.PASS;
-        if (!level.isClientSide) {
-            boolean shaded = state.getValue(SHADED);
-            int min = MatchaConfig.LEAF_MIN.get();
-            int max = Math.max(min, MatchaConfig.LEAF_MAX.get());
-            ItemStack drop = new ItemStack(
-                    shaded ? MatchaRegistry.TENCHA_LEAF.get() : MatchaRegistry.TEA_LEAF.get(),
-                    min + level.random.nextInt(max - min + 1));
-            Block.popResource(level, pos, drop);
-            level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS,
-                    1.0f, 0.8f + level.random.nextFloat() * 0.4f);
-            BlockState regrown = state.setValue(AGE, MatchaConfig.REGROW_AGE.get()).setValue(SHADED, false);
-            level.setBlock(pos, regrown, Block.UPDATE_CLIENTS);
-            level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, regrown));
+protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+                                           BlockHitResult hit) {
+    if (state.getValue(AGE) != MAX_AGE) return InteractionResult.PASS;
+    if (!level.isClientSide) {
+        boolean shaded = state.getValue(SHADED);
+        int min = MatchaConfig.LEAF_MIN.get();
+        int max = Math.max(min, MatchaConfig.LEAF_MAX.get());
+        ItemStack drop = new ItemStack(
+                shaded ? MatchaRegistry.TENCHA_LEAF.get() : MatchaRegistry.TEA_LEAF.get(),
+                min + level.random.nextInt(max - min + 1));
+        Block.popResource(level, pos, drop);
+        level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS,
+                1.0f, 0.8f + level.random.nextFloat() * 0.4f);
+
+        BlockState regrown = state.setValue(AGE, MatchaConfig.REGROW_AGE.get()).setValue(SHADED, false);
+        level.setBlock(pos, regrown, Block.UPDATE_CLIENTS);
+
+        if (level instanceof ServerLevel serverLevel) {
+            refreshShadeTimer(serverLevel, pos, regrown);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, regrown));
     }
+    return InteractionResult.sidedSuccess(level.isClientSide);
+}
 
     // ------------------------------------------------------------------ bone meal / rich soil
     @Override
